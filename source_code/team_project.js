@@ -35,21 +35,21 @@ var rightBackUpperLegId = 9;
 var rightBackLowerLegId = 10;
 
 var torsoHeight = 2.0;
-var torsoWidth = 6.0;
-var upperLegHeight = 3.0;
-var lowerLegHeight = 2.0;
+var torsoWidth = 2.5;
+var upperLegHeight = 2.5;
+var lowerLegHeight = 1.5;
 var upperLegWidth  = 0.5;
 var lowerLegWidth  = 0.5;
 var neckHeight = 2.0;
 var neckWidth = 1.0;
-var headHeight = 1.0;
-var headWidth = 2.5;
+var headHeight = 1.5;
+var headWidth = 1.8;
 
-var numNodes = 10;
+var numNodes = 11;
 var numAngles = 10;
 var angle = 0;
 
-var theta = [0, 0, 0, 0, 0, 0, 180, 0, 180, 0, 0];
+var theta = [0, -25, -5, 0, 0, 0, 180, 0, 180, 0, 0];
 
 var numVertices = 24;
 
@@ -100,91 +100,91 @@ function initNodes(Id) {
             break;
 
         case neckId:
-            m = translate(torsoWidth/2 - 0.5, torsoHeight, 0.0);
+            m = translate(torsoWidth-1.3, torsoHeight - 0.8, 0.0);
             m = mult(m, rotate(theta[neckId], 0, 0, 1));
             figure[neckId] = createNode(m, neck, leftFrontUpperLegId, headId);
             break;
 
         case headId:
-            m = translate(neckWidth/2+0.25, neckHeight, 0.0);
+            m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
             m = mult(m, rotate(theta[headId], 0, 0, 1));
             figure[headId] = createNode(m, head, null, null);
             break;
 
         case leftFrontUpperLegId:
-            m = translate(torsoWidth/2-0.25, -upperLegHeight, -0.5);
+            m = translate(torsoWidth-0.88, -upperLegHeight+0.2, -1.0);
             m = mult(m, rotate(theta[leftFrontUpperLegId], 0, 0, 1));
             figure[leftFrontUpperLegId] = createNode(m, leftFrontUpperLeg, rightFrontUpperLegId, leftFrontLowerLegId);
             break;
 
         case leftFrontLowerLegId:
-            m = translate(0, -upperLegHeight + 1.0, -0.5);
+            m = translate(0, -upperLegHeight + 1.0, 0);
             m = mult(m, rotate(theta[leftFrontLowerLegId], 0, 0, 1));
             figure[leftFrontLowerLegId] = createNode(m, leftFrontLowerLeg, null, null);
             break;
 
         case rightFrontUpperLegId:
-            m = translate(torsoWidth/2-0.25, -upperLegHeight, 0.5);
+            m = translate(torsoWidth-0.88, -upperLegHeight+0.2, 1.0);
             m = mult(m, rotate(theta[rightFrontUpperLegId], 0, 0, 1));
             figure[rightFrontUpperLegId] = createNode(m, rightFrontUpperLeg, leftBackUpperLegId, rightFrontLowerLegId);
             break;
 
         case rightFrontLowerLegId:
-            m = translate(0, -upperLegHeight+3.0, 0.5);
+            m = translate(0, -upperLegHeight+2.5, 0);
             m = mult(m, rotate(theta[rightFrontLowerLegId], 0, 0, 1));
             figure[rightFrontLowerLegId] = createNode(m, rightFrontLowerLeg, null, null);
             break;
 
         case leftBackUpperLegId:
-            m = translate(-torsoWidth/2+0.25, -upperLegHeight, -0.5);
+            m = translate(-torsoWidth+0.88, -upperLegHeight+0.2, -1.0);
             m = mult(m, rotate(theta[leftBackUpperLegId], 0, 0, 1));
             figure[leftBackUpperLegId] = createNode(m, leftBackUpperLeg, rightBackUpperLegId, leftBackLowerLegId);
             break;
 
         case leftBackLowerLegId:
-            m = translate(0, -upperLegHeight+3.0, -0.5);
+            m = translate(0, -upperLegHeight+2.5, 0);
             m = mult(m, rotate(theta[leftBackLowerLegId], 0, 0, 1));
             figure[leftBackLowerLegId] = createNode(m, leftBackLowerLeg, null, null);
             break;
 
         case rightBackUpperLegId:
-            m = translate(-torsoWidth/2+0.25, -upperLegHeight, 0.5);
+            m = translate(-torsoWidth+0.88, -upperLegHeight+0.2, 1.0);
             m = mult(m, rotate(theta[rightBackUpperLegId], 0, 0, 1));
             figure[rightBackUpperLegId] = createNode(m, rightBackUpperLeg, null, rightBackLowerLegId);
             break;
 
         case rightBackLowerLegId:
-            m = translate(0, -upperLegHeight+1.0, 0.5);
+            m = translate(0, -upperLegHeight+1.0, 0);
             m = mult(m, rotate(theta[rightBackLowerLegId], 0, 0, 1));
             figure[rightBackLowerLegId] = createNode(m, rightBackLowerLeg, null, null);
             break;
-
     }
-
-
 }
 
 function traverse(Id) {
 
-    if(Id == null) return;
+    if (Id == null)
+        return;
     stack.push(modelViewMatrix);
     modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
     figure[Id].render();
-    if(figure[Id].child != null) traverse(figure[Id].child);
+    if (figure[Id].child != null)
+        traverse(figure[Id].child);
     modelViewMatrix = stack.pop();
-    if(figure[Id].sibling != null) traverse(figure[Id].sibling);
+    if (figure[Id].sibling != null)
+        traverse(figure[Id].sibling);
 }
 
 function torso() {
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(torsoWidth, torsoHeight, torsoWidth));
+    instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*1.5, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function head() {
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * headHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(headWidth, headHeight, headWidth) );
+    instanceMatrix = mult(instanceMatrix, scale4(headWidth*1.3, headHeight/2, neckWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
@@ -292,6 +292,8 @@ window.onload = function init() {
 
     projectionMatrix = ortho(-10.0,10.0,-10.0, 10.0,-10.0,10.0);
     modelViewMatrix = mat4();
+    modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
+    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
 
 
     gl.uniformMatrix4fv(gl.getUniformLocation( program, "modelViewMatrix"), false, flatten(modelViewMatrix) );
@@ -310,13 +312,17 @@ window.onload = function init() {
     gl.vertexAttribPointer( vPosition, 4, gl.FLOAT, false, 0, 0 );
     gl.enableVertexAttribArray( vPosition );
 
-    for(i=0; i<11; i++) initNodes(i);
+    for(i=0; i<numNodes; i++) initNodes(i);
 
     render();
 }
 
 
 var render = function() {
+
+    angle += 0.001;
+    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
+    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
 
     gl.clear( gl.COLOR_BUFFER_BIT );
     traverse(torsoId);
