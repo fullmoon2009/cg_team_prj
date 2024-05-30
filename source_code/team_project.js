@@ -49,7 +49,7 @@ var numNodes = 11;
 var numAngles = 10;
 var angle = 0;
 
-var theta = [0, -25, -5, 0, 0, 0, 180, 0, 180, 0, 0];
+var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0];
 
 var numVertices = 24;
 
@@ -112,49 +112,49 @@ function initNodes(Id) {
             break;
 
         case leftFrontUpperLegId:
-            m = translate(torsoWidth-0.88, -upperLegHeight+0.2, -1.0);
+            m = translate(torsoWidth-0.88, upperLegHeight-2.3, -1.0);
             m = mult(m, rotate(theta[leftFrontUpperLegId], 0, 0, 1));
             figure[leftFrontUpperLegId] = createNode(m, leftFrontUpperLeg, rightFrontUpperLegId, leftFrontLowerLegId);
             break;
 
         case leftFrontLowerLegId:
-            m = translate(0, -upperLegHeight + 1.0, 0);
+            m = translate(0, upperLegHeight, 0);
             m = mult(m, rotate(theta[leftFrontLowerLegId], 0, 0, 1));
             figure[leftFrontLowerLegId] = createNode(m, leftFrontLowerLeg, null, null);
             break;
 
         case rightFrontUpperLegId:
-            m = translate(torsoWidth-0.88, -upperLegHeight+0.2, 1.0);
+            m = translate(torsoWidth-0.88, upperLegHeight-2.3, 1.0);
             m = mult(m, rotate(theta[rightFrontUpperLegId], 0, 0, 1));
             figure[rightFrontUpperLegId] = createNode(m, rightFrontUpperLeg, leftBackUpperLegId, rightFrontLowerLegId);
             break;
 
         case rightFrontLowerLegId:
-            m = translate(0, -upperLegHeight+2.5, 0);
+            m = translate(0, upperLegHeight, 0);
             m = mult(m, rotate(theta[rightFrontLowerLegId], 0, 0, 1));
             figure[rightFrontLowerLegId] = createNode(m, rightFrontLowerLeg, null, null);
             break;
 
         case leftBackUpperLegId:
-            m = translate(-torsoWidth+0.88, -upperLegHeight+0.2, -1.0);
+            m = translate(-torsoWidth+0.88, upperLegHeight-2.3, -1.0);
             m = mult(m, rotate(theta[leftBackUpperLegId], 0, 0, 1));
             figure[leftBackUpperLegId] = createNode(m, leftBackUpperLeg, rightBackUpperLegId, leftBackLowerLegId);
             break;
 
         case leftBackLowerLegId:
-            m = translate(0, -upperLegHeight+2.5, 0);
+            m = translate(0, upperLegHeight, 0);
             m = mult(m, rotate(theta[leftBackLowerLegId], 0, 0, 1));
             figure[leftBackLowerLegId] = createNode(m, leftBackLowerLeg, null, null);
             break;
 
         case rightBackUpperLegId:
-            m = translate(-torsoWidth+0.88, -upperLegHeight+0.2, 1.0);
+            m = translate(-torsoWidth+0.88, upperLegHeight-2.3, 1.0);
             m = mult(m, rotate(theta[rightBackUpperLegId], 0, 0, 1));
             figure[rightBackUpperLegId] = createNode(m, rightBackUpperLeg, null, rightBackLowerLegId);
             break;
 
         case rightBackLowerLegId:
-            m = translate(0, -upperLegHeight+1.0, 0);
+            m = translate(0, upperLegHeight, 0);
             m = mult(m, rotate(theta[rightBackLowerLegId], 0, 0, 1));
             figure[rightBackLowerLegId] = createNode(m, rightBackLowerLeg, null, null);
             break;
