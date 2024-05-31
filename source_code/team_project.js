@@ -72,8 +72,10 @@ var PillarHeight = 5.0;
 var PillarWidth = 0.5;
 var jointHeight = 0.5;
 var jointWidth = 0.5;
-var DoorComponentHeight = 1.5;
-var DoorComponentWidth = 0.25;
+var DoorComponentHeight = 0.25;
+var DoorComponentWidth = 1.5;
+var middleDoorComponentHeight = 1.5;
+var middleDoorComponentWidth = 0.25;
 
 var numHorseNodes = 14;
 var numRightGateNodes = 6;
@@ -81,8 +83,8 @@ var numLeftGateNodes = 6;
 var angle = 0;
 
 var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -5, 0, 0,
-    0, 0, 0, 90, 90, 90,
-    0, 0, 0, 90, 90, 90];
+    0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0];
 
 var stack = [];
 
@@ -226,20 +228,20 @@ function initNodes(Id) {
             break;
 
         case rightDoorComponent1Id:
-            m = translate( 0.0, 0.0, 0.0);
-            m = mult(m, rotateX(theta[rightDoorComponent1Id], 0, 0, 1));
+            m = translate( 5.7, 2.5, 1.2);
+            m = mult(m, rotate(theta[rightDoorComponent1Id], 0, 0, 1));
             figure[rightDoorComponent1Id] = createNode(m, rightDoorComponent1, null, rightDoorComponent2Id);
             break;
 
         case rightDoorComponent2Id:
-            m = translate( 5.6, 1.1, -2.7);
-            m = mult(m, rotateX(theta[rightDoorComponent2Id], 0, 0, 1));
+            m = translate( -1.33, -1.2, -2);
+            m = mult(m, rotate(theta[rightDoorComponent2Id], 0, 0, 1));
             figure[rightDoorComponent2Id] = createNode(m, rightDoorComponent2, null, null);
             break;
 
         case rightDoorComponent3Id:
-            m = translate( 0.0, 0.0, 0.0);
-            m = mult(m, rotateX(theta[rightDoorComponent3Id], 0, 0, 1));
+            m = translate( 5.7, -2.25, 1.2);
+            m = mult(m, rotate(theta[rightDoorComponent3Id], 0, 0, 1));
             figure[rightDoorComponent3Id] = createNode(m, rightDoorComponent3, null, null);
             break;
 
@@ -262,20 +264,20 @@ function initNodes(Id) {
             break;
 
         case leftDoorComponent1Id:
-            m = translate( 0.0, 0.0, 0.0);
-            m = mult(m, rotateX(theta[leftDoorComponent1Id], 0, 0, 1));
+            m = translate( 5.7, 2.5, -1.2);
+            m = mult(m, rotate(theta[leftDoorComponent1Id], 0, 0, 1));
             figure[leftDoorComponent1Id] = createNode(m, leftDoorComponent1, null, leftDoorComponent2Id);
             break;
 
         case leftDoorComponent2Id:
-            m = translate( 5.6, -0.65, -2.7);
-            m = mult(m, rotateX(theta[leftDoorComponent2Id], 0, 0, 1));
+            m = translate( -1.2, -1.2, -0.5);
+            m = mult(m, rotate(theta[leftDoorComponent2Id], 0, 0, 1));
             figure[leftDoorComponent2Id] = createNode(m, leftDoorComponent2, null, null);
             break;
 
         case leftDoorComponent3Id:
-            m = translate( 0.0, 0.0, 0.0);
-            m = mult(m, rotateX(theta[leftDoorComponent3Id], 0, 0, 1));
+            m = translate( 5.7, -2.25, -1.2);
+            m = mult(m, rotate(theta[leftDoorComponent3Id], 0, 0, 1));
             figure[leftDoorComponent3Id] = createNode(m, leftDoorComponent3, null, null);
             break;
     }
@@ -415,22 +417,22 @@ function rightLowerJoint() {
 }
 
 function rightDoorComponent1() {
-    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight * 4, DoorComponentWidth * 6 - 0.5, -DoorComponentHeight * 2.7) );
-    instanceMatrix = mult(instanceMatrix, scale4(DoorComponentWidth, DoorComponentHeight, DoorComponentWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight, DoorComponentWidth, DoorComponentHeight));
+    instanceMatrix = mult(instanceMatrix, scale4(jointWidth/2, jointHeight/2, jointWidth * 3.5) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightDoorComponent2() {
-    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentWidth + 0.15, DoorComponentHeight - 0.5, DoorComponentWidth + 0.5) );
-    instanceMatrix = mult(instanceMatrix, scale4(DoorComponentWidth, DoorComponentHeight * 3.2, DoorComponentWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentWidth, DoorComponentHeight, DoorComponentWidth));
+    instanceMatrix = mult(instanceMatrix, scale4(jointWidth/2, jointHeight*9.5, jointWidth/2) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightDoorComponent3() {
-    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight * 4, DoorComponentWidth * 6 - 0.5, DoorComponentHeight * 0.5) );
-    instanceMatrix = mult(instanceMatrix, scale4(DoorComponentWidth, DoorComponentHeight, DoorComponentWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight, DoorComponentWidth, DoorComponentHeight));
+    instanceMatrix = mult(instanceMatrix, scale4(jointWidth/2, jointHeight/2, jointWidth * 3.5));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
@@ -457,22 +459,22 @@ function leftLowerJoint() {
 }
 
 function leftDoorComponent1() {
-    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight * 4, DoorComponentWidth * -6 + 0.5, -DoorComponentHeight * 2.7) );
-    instanceMatrix = mult(instanceMatrix, scale4(DoorComponentWidth, DoorComponentHeight, DoorComponentWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight, DoorComponentWidth, DoorComponentHeight) );
+    instanceMatrix = mult(instanceMatrix, scale4(jointWidth/2, jointHeight/2, jointWidth * 3.5) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftDoorComponent2() {
-    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentWidth + 0.15, DoorComponentHeight - 0.5, DoorComponentWidth - 0.5) );
-    instanceMatrix = mult(instanceMatrix, scale4(DoorComponentWidth, DoorComponentHeight * 3.2, DoorComponentWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentWidth, DoorComponentHeight, DoorComponentWidth) );
+    instanceMatrix = mult(instanceMatrix, scale4(jointWidth/2, jointHeight*9.5, jointWidth/2) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftDoorComponent3() {
-    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight * 4, DoorComponentWidth * -6 + 0.5, DoorComponentHeight * 0.5) );
-    instanceMatrix = mult(instanceMatrix, scale4(DoorComponentWidth, DoorComponentHeight, DoorComponentWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(DoorComponentHeight, DoorComponentWidth, DoorComponentHeight));
+    instanceMatrix = mult(instanceMatrix, scale4(jointWidth/2, jointHeight/2, jointWidth * 3.5 ));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
