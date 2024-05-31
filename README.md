@@ -1,7 +1,7 @@
 ## Junsugn ToDo
 
-1. edit translate parts of gates
-2. edit angles of gates' components
+1. edit angles of door components (90 -> 0)
+2. edit elements of door components' translate
 
 ## Jiwon ToDo
 1. 귀, 꼬리가 올바른 위치에 있는지 확인
