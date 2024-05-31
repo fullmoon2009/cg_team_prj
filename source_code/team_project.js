@@ -22,6 +22,7 @@ var running_horse = [
     vec4( 0.5, -0.5, -0.5, 1.0 )
 ];
 
+// for horse
 var torsoId = 0;
 var neckId  = 1;
 var headId  = 2;
@@ -47,14 +48,32 @@ var neckHeight = 2.0;
 var neckWidth = 1.0;
 var headHeight = 1.5;
 var headWidth = 1.8;
-var tailHeight = 1.0;
+var tailHeight = 2.0;
 var tailWidth = 0.5;
+var earHeight = 0.25;
+var earWidth = 0.25;
 
-var numNodes = 14;
-var numAngles = 10;
+// for gate
+var rightPillarId = 14;
+var rightUpperJointId = 15;
+var rightLowerJointId = 16;
+var rightDoorComponent1Id = 17;
+var rightDoorComponent2Id = 18;
+var rightDoorComponent3Id = 19;
+
+var leftPillarId = 20;
+var leftUpperJointId = 21;
+var leftLowerJointId = 22;
+var leftDoorComponent1Id = 23;
+var leftDoorComponent2Id = 24;
+var leftDoorComponent3Id = 25;
+
+var numHorseNodes = 14;
+var numRightGateNodes = 6;
+var numLeftGateNodes = 6;
 var angle = 0;
 
-var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -10, 0, 0];
+var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -5, 0, 0];
 
 var numVertices = 24;
 
@@ -62,7 +81,7 @@ var stack = [];
 
 var figure = [];
 
-for( var i=0; i<numNodes; i++) figure[i] = createNode(null, null, null, null);
+for( var i=0; i<numHorseNodes; i++) figure[i] = createNode(null, null, null, null);
 
 var vBuffer;
 var modelViewLoc;
@@ -113,7 +132,7 @@ function initNodes(Id) {
         case headId:
             m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
             m = mult(m, rotate(theta[headId], 0, 0, 1));
-            figure[headId] = createNode(m, head, leftEarId, null);
+            figure[headId] = createNode(m, head, null, leftEarId);
             break;
 
         case leftFrontUpperLegId:
@@ -165,22 +184,94 @@ function initNodes(Id) {
             break;
 
         case tailId:
-            m = translate(-torsoWidth - 1.0, tailHeight * 1.2, 1.0);
+            m = translate(-torsoWidth, tailHeight-0.5, 0.0);
             m = mult(m, rotate(theta[tailId], 0, 0, 1));
             figure[tailId] = createNode(m, tail, null, null);
             break;
 
         case rightEarId:
-            m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
+            m = translate( -0.3, -headHeight + 1.9, 0.38);
             m = mult(m, rotate(theta[headId], 0, 0, 1));
             figure[rightEarId] = createNode(m, rightEar, null, null);
             break;
 
         case leftEarId:
-            m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
+            m = translate(-0.3, -headHeight + 1.9, -0.38);
             m = mult(m, rotate(theta[headId], 0, 0, 1));
-            figure[leftEarId] = createNode(m, leftEar, null, null);
+            figure[leftEarId] = createNode(m, leftEar, rightEarId, null);
             break;
+
+        case rightPillarId:
+            m = translate( 4.5, -1.5, 0.0);
+            m = mult(m, rotate(theta[rightPillarId], 0, 0, 1));
+            figure[rightPillarId] = createNode(m, rightPillar, null, rightUpperJointId);
+            break;
+
+        case rightUpperJointId:
+            m = translate( 0.0, 0.0, 0.0);
+            m = mult(m, rotate(theta[rightUpperJointId], 0, 0, 1));
+            figure[rightUpperJointId] = createNode(m, rightUpperJoint, rightLowerJointId, rightDoorComponent1Id);
+            break;
+
+        case rightLowerJointId:
+            m = translate( 0.0, 0.0, 0.0);
+            m = mult(m, rotate(theta[rightLowerJointId], 0, 0, 1));
+            figure[rightLowerJointId] = createNode(m, rightLowerJoint, null, rightDoorComponent3Id);
+            break;
+
+        case rightDoorComponent1Id:
+            m = translate( 0.0, 0.0, 0.0);
+            m = mult(m, rotate(theta[rightDoorComponent1Id], 0, 0, 1));
+            figure[rightDoorComponent1Id] = createNode(m, rightDoorComponent1, null, rightDoorComponent2Id);
+            break;
+
+        case rightDoorComponent2Id:
+            m = translate( 0.0, 0.0, 0.0);
+            m = mult(m, rotate(theta[rightDoorComponent2Id], 0, 0, 1));
+            figure[rightDoorComponent2Id] = createNode(m, rightDoorComponent2, null, null);
+            break;
+
+        case rightDoorComponent3Id:
+            m = translate( 0.0, 0.0, 0.0);
+            m = mult(m, rotate(theta[rightDoorComponent3Id], 0, 0, 1));
+            figure[rightDoorComponent3Id] = createNode(m, rightDoorComponent3, null, null);
+            break;
+
+        // case leftPillarId:
+        //     m = translate( 4.5, -1.5, 0.0);
+        //     m = mult(m, rotate(theta[leftPillarId], 0, 0, 1));
+        //     figure[leftPillarId] = createNode(m, rightPillar, leftPillarId, rightUpperJointId);
+        //     break;
+        //
+        // case leftUpperJointId:
+        //     m = translate( 0.0, 0.0, 0.0);
+        //     m = mult(m, rotate(theta[leftUpperJointId], 0, 0, 1));
+        //     figure[leftUpperJointId] = createNode(m, rightUpperJoint, rightLowerJointId, rightDoorComponent1Id);
+        //     break;
+        //
+        // case leftLowerJointId:
+        //     m = translate( 0.0, 0.0, 0.0);
+        //     m = mult(m, rotate(theta[leftLowerJointId], 0, 0, 1));
+        //     figure[leftLowerJointId] = createNode(m, rightLowerJoint, null, null);
+        //     break;
+        //
+        // case leftDoorComponent1Id:
+        //     m = translate( 0.0, 0.0, 0.0);
+        //     m = mult(m, rotate(theta[leftDoorComponent1Id], 0, 0, 1));
+        //     figure[leftDoorComponent1Id] = createNode(m, rightDoorComponent1, rightDoorComponent2Id, null);
+        //     break;
+        //
+        // case leftDoorComponent2Id:
+        //     m = translate( 0.0, 0.0, 0.0);
+        //     m = mult(m, rotate(theta[leftDoorComponent2Id], 0, 0, 1));
+        //     figure[leftDoorComponent2Id] = createNode(m, rightDoorComponent2, rightDoorComponent3Id, null);
+        //     break;
+        //
+        // case leftDoorComponent3Id:
+        //     m = translate( 0.0, 0.0, 0.0);
+        //     m = mult(m, rotate(theta[leftDoorComponent3Id], 0, 0, 1));
+        //     figure[leftDoorComponent3Id] = createNode(m, rightDoorComponent3, null, null);
+        //     break;
     }
 }
 
@@ -276,22 +367,64 @@ function rightBackLowerLeg() {
 }
 
 function tail() {
-    instanceMatrix = mult(modelViewMatrix, translate(1.0, -1.0, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(tailWidth, tailHeight*4, tailWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0, tailHeight-3.5, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(tailWidth, tailHeight*2, tailWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightEar() {
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftEar() {
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightPillar() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightUpperJoint() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightLowerJoint() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightDoorComponent1() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightDoorComponent2() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightDoorComponent3() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
@@ -356,7 +489,8 @@ window.onload = function init() {
     gl.vertexAttribPointer( vPosition, 4, gl.FLOAT, false, 0, 0 );
     gl.enableVertexAttribArray( vPosition );
 
-    for(i=0; i<numNodes; i++) initNodes(i);
+    for(i=0; i<numHorseNodes; i++) initNodes(i);
+    for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
 
     render();
 }
@@ -364,11 +498,12 @@ window.onload = function init() {
 
 var render = function() {
 
-    // angle += 0.001;
-    // modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
-    // modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
+    angle += 0.0001;
+    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
+    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
 
     gl.clear( gl.COLOR_BUFFER_BIT );
     traverse(torsoId);
+    traverse(rightPillarId);
     requestAnimFrame(render);
 }
