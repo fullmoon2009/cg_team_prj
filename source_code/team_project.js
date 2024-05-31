@@ -33,23 +33,28 @@ var leftBackUpperLegId = 7;
 var leftBackLowerLegId = 8;
 var rightBackUpperLegId = 9;
 var rightBackLowerLegId = 10;
+var tailId = 11;
+var rightEarId = 12;
+var leftEarId = 13;
 
-var torsoHeight = 2.0;
-var torsoWidth = 2.5;
-var upperLegHeight = 2.5;
-var lowerLegHeight = 1.5;
+var torsoHeight = 2.5;
+var torsoWidth = 3.0;
+var upperLegHeight = 2.5 * 0.9;
+var lowerLegHeight = 1.5 * 1.2;
 var upperLegWidth  = 0.5;
 var lowerLegWidth  = 0.5;
 var neckHeight = 2.0;
 var neckWidth = 1.0;
 var headHeight = 1.5;
 var headWidth = 1.8;
+var tailHeight = 1.0;
+var tailWidth = 0.5;
 
-var numNodes = 11;
+var numNodes = 14;
 var numAngles = 10;
 var angle = 0;
 
-var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0];
+var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -10, 0, 0];
 
 var numVertices = 24;
 
@@ -108,7 +113,7 @@ function initNodes(Id) {
         case headId:
             m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
             m = mult(m, rotate(theta[headId], 0, 0, 1));
-            figure[headId] = createNode(m, head, null, null);
+            figure[headId] = createNode(m, head, leftEarId, null);
             break;
 
         case leftFrontUpperLegId:
@@ -150,13 +155,31 @@ function initNodes(Id) {
         case rightBackUpperLegId:
             m = translate(-torsoWidth+0.88, upperLegHeight-2.3, 1.0);
             m = mult(m, rotate(theta[rightBackUpperLegId], 0, 0, 1));
-            figure[rightBackUpperLegId] = createNode(m, rightBackUpperLeg, null, rightBackLowerLegId);
+            figure[rightBackUpperLegId] = createNode(m, rightBackUpperLeg, tailId, rightBackLowerLegId);
             break;
 
         case rightBackLowerLegId:
             m = translate(0, upperLegHeight, 0);
             m = mult(m, rotate(theta[rightBackLowerLegId], 0, 0, 1));
             figure[rightBackLowerLegId] = createNode(m, rightBackLowerLeg, null, null);
+            break;
+
+        case tailId:
+            m = translate(-torsoWidth - 1.0, tailHeight * 1.2, 1.0);
+            m = mult(m, rotate(theta[tailId], 0, 0, 1));
+            figure[tailId] = createNode(m, tail, null, null);
+            break;
+
+        case rightEarId:
+            m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
+            m = mult(m, rotate(theta[headId], 0, 0, 1));
+            figure[rightEarId] = createNode(m, rightEar, null, null);
+            break;
+
+        case leftEarId:
+            m = translate(neckWidth/2+0.13, neckHeight-0.5, 0.0);
+            m = mult(m, rotate(theta[headId], 0, 0, 1));
+            figure[leftEarId] = createNode(m, leftEar, null, null);
             break;
     }
 }
@@ -177,77 +200,98 @@ function traverse(Id) {
 
 function torso() {
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*1.5, torsoHeight*0.8, torsoWidth));
+    instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*2, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function head() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * headHeight, 0.0) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.7, 0.5 * headHeight, 0.0) );
     instanceMatrix = mult(instanceMatrix, scale4(headWidth*1.3, headHeight/2, neckWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function neck() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * neckHeight, 0.0) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.7, neckHeight * 0.5 + 0.3, 0.0) );
     instanceMatrix = mult(instanceMatrix, scale4(neckWidth, neckHeight, neckWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftFrontUpperLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth, upperLegHeight, upperLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftFrontLowerLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * lowerLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth, lowerLegHeight, lowerLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * lowerLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth * 1.6, lowerLegHeight, lowerLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightFrontUpperLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth, upperLegHeight, upperLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightFrontLowerLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * lowerLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth, lowerLegHeight, lowerLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * lowerLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth * 1.6, lowerLegHeight, lowerLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftBackUpperLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth, upperLegHeight, upperLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.45, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function leftBackLowerLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * lowerLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth, lowerLegHeight, lowerLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.45, 0.5 * lowerLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth * 1.6, lowerLegHeight, lowerLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightBackUpperLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth, upperLegHeight, upperLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.45, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightBackLowerLeg() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * lowerLegHeight, 0.0) );
-    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth, lowerLegHeight, lowerLegWidth) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.45, 0.5 * lowerLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(lowerLegWidth * 1.6, lowerLegHeight, lowerLegWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function tail() {
+    instanceMatrix = mult(modelViewMatrix, translate(1.0, -1.0, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(tailWidth, tailHeight*4, tailWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function rightEar() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
+    gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
+    for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
+}
+
+function leftEar() {
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(instanceMatrix, scale4(upperLegWidth * 1.7, upperLegHeight, upperLegWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
@@ -320,9 +364,9 @@ window.onload = function init() {
 
 var render = function() {
 
-    angle += 0.001;
-    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
-    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
+    // angle += 0.001;
+    // modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
+    // modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
 
     gl.clear( gl.COLOR_BUFFER_BIT );
     traverse(torsoId);
