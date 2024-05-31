@@ -1,8 +1,9 @@
-Horse model 수정 사항
+## Junsugn ToDo
 
-1. 몸통 길이 좀 더 길게
-2. 다리 관절이 다리 전체 길이의 중간 지점에 위치하게
-3. 꼬리 추가 (위 아래로 왕복하도록)
-4. 귀 추가
+1. edit translate parts of gates
+2. edit angles of gates' components
 
-추가하는 김에 카메라도 추가해주시면 감사ㅎㅎㅎ
+## Jiwon ToDo
+1. 귀, 꼬리가 올바른 위치에 있는지 확인
+2. 꼬리의 회전축이 원하는 위치인지 확인
+
