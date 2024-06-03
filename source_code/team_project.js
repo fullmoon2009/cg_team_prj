@@ -517,8 +517,9 @@ window.onload = function init() {
 
     instanceMatrix = mat4();
 
-    projectionMatrix = ortho(-10.0,10.0,-10.0, 10.0,-10.0,10.0);
-    modelViewMatrix = mat4();
+    modelViewMatrix = lookAt(vec3(0.0, 0.0, 30.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
+    projectionMatrix = perspective(60, 1, 0.1, 100);
+
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
 
@@ -549,8 +550,8 @@ window.onload = function init() {
 
 var render = function() {
 
-    angle -= 0.0003;
-    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
+    // angle -= 0.0003;
+    // modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
     modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
 
     gl.clear( gl.COLOR_BUFFER_BIT );
