@@ -22,6 +22,9 @@ var basic_vertices = [
     vec4( 0.5, -0.5, -0.5, 1.0 )
 ];
 
+var ortho_left = -10.0;
+var ortho_right = 10.0;
+
 // for horse
 var torsoId = 0;
 var neckId  = 1;
@@ -102,13 +105,13 @@ var oscillationAngle2 = 0;
 var oscillationSpeed = 1; // 왕복 속도
 var oscillationSpeed2 = 7;
 
-var oscillationAngleNeck = 1; // 왕복 rkr도
+var oscillationAngleNeck = 1; // 왕복 각도
 var oscillationSpeedNeck = 1;
 
-var oscillationAngleRightFrontUpper = 20; // 왕복 rkr도
+var oscillationAngleRightFrontUpper = 20; // 왕복 각도
 var oscillationSpeedRightFrontUpper = 7;
 
-var oscillationAngleRightFrontLower = 0; // 왕복 rkr도
+var oscillationAngleRightFrontLower = 0; // 왕복 각도
 var oscillationSpeedRightFrontLower = 1;
 
 var oscillationAngleRightBackUpper = 0;
@@ -619,11 +622,9 @@ window.onload = function init() {
 
     instanceMatrix = mat4();
 
-    modelViewMatrix = lookAt(vec3(0.0, 0.0, 500.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
-    projectionMatrix = perspective(60, 1, 0.1, 100);
+    projectionMatrix = ortho(ortho_left,ortho_right,-10.0, 10.0,-10.0,10.0);
+    modelViewMatrix = mat4();
 
-
-    //projectionMatrix = ortho(-10.0,10.0,-10.0, 10.0,-10.0,10.0);
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
 
@@ -782,6 +783,21 @@ var render = function () {
     modelViewMatrix = mat4();  // modelViewMatrix 초기화
     traverseGate(rightPillarId);
     traverseGate(leftPillarId);
+
+    ortho_left += 0.21;
+    ortho_right += 0.21;
+
+    projectionMatrix = ortho(ortho_left, ortho_right,-10.0, 10.0,-10.0,10.0);
+    modelViewMatrix = mat4();
+
+    modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
+    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
+
+
+    gl.uniformMatrix4fv(gl.getUniformLocation( program, "modelViewMatrix"), false, flatten(modelViewMatrix) );
+    gl.uniformMatrix4fv( gl.getUniformLocation( program, "projectionMatrix"), false, flatten(projectionMatrix) );
+
+    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
 
     requestAnimFrame(render);
 }
