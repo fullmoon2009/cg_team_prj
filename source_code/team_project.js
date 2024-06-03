@@ -39,7 +39,7 @@ var rightEarId = 12;
 var leftEarId = 13;
 
 var torsoHeight = 2.5;
-var torsoWidth = 3.0;
+var torsoWidth = 2.8;
 var upperLegHeight = 2.5 * 0.9;
 var lowerLegHeight = 1.5 * 1.2;
 var upperLegWidth  = 0.5;
@@ -50,7 +50,7 @@ var headHeight = 1.5;
 var headWidth = 1.8;
 var tailHeight = 2.0;
 var tailWidth = 0.5;
-var earHeight = 0.25;
+var earHeight = 0.75;
 var earWidth = 0.25;
 
 // for gate
@@ -82,8 +82,8 @@ var numRightGateNodes = 6;
 var numLeftGateNodes = 6;
 var angle = 0;
 
-var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -5, 0, 0,
-    0, -0, -0, 0, 0, 0,
+var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -90, 0, 0,
+    0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0];
 
 var stack = [];
@@ -96,6 +96,52 @@ var vBuffer;
 var modelViewLoc;
 
 var pointsArray = [];
+
+var oscillationAngle = 0; // 왕복 각도
+var oscillationAngle2 = 0;
+var oscillationSpeed = 1; // 왕복 속도
+var oscillationSpeed2 = 7;
+
+var oscillationAngleNeck = 1; // 왕복 rkr도
+var oscillationSpeedNeck = 1;
+
+var oscillationAngleRightFrontUpper = 20; // 왕복 rkr도
+var oscillationSpeedRightFrontUpper = 7;
+
+var oscillationAngleRightFrontLower = 0; // 왕복 rkr도
+var oscillationSpeedRightFrontLower = 1;
+
+var oscillationAngleRightBackUpper = 0;
+var oscillationSpeedRightBackUpper = 7; 
+
+var oscillationAngleRightBackLower = 0;
+var oscillationSpeedRightBackLower = 1; 
+
+var oscillationAngleLeftBackUpper = 20;
+var oscillationSpeedLeftBackUpper = 7;
+
+var oscillationAngleLeftBackLower = 0;
+var oscillationSpeedLeftBackLower = 1;
+
+var oscillationAngleTail = 0;
+var oscillationSpeedTail = 1;
+
+var oscillationAngleRightUpperJoint = 0;
+var oscillationSpeedRightUpperJoint = 6;
+
+var oscillationAngleRightLowerJoint = 0;
+var oscillationSpeedRightLowerJoint = 6;
+
+var oscillationAngleLeftUpperJoint = 0;
+var oscillationSpeedLeftUpperJoint = 6;
+
+var oscillationAngleLeftLowerJoint = 0;
+var oscillationSpeedLeftLowerJoint = 6;
+
+var modelPosition = 0;
+var fixed = -0.01;
+
+var timeBasedTranslation = -0.01 * Date.now();
 
 //-------------------------------------------
 
@@ -283,18 +329,73 @@ function initNodes(Id) {
     }
 }
 
-function traverse(Id) {
 
-    if (Id == null)
-        return;
+var modelSpeed = 0.01; // 모든 구성 요소의 이동 속도
+
+function updatePosition() {
+    for (var i = 0; i < numHorseNodes; i++) {
+        figure[i].transform = mult(translate(modelSpeed, 0, 0), figure[i].transform);
+    }
+}
+
+var horseModelPosition = vec3(0.0, 0.0, 0.0);
+
+function traverseHorse(Id, translationMatrix) {
+    if (Id == null) return;
+
+    stack.push(modelViewMatrix);
+
+    // horseModelPosition을 modelViewMatrix에 반영
+    if (Id === torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]));
+    }
+
+    modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
+
+    if (Id === leftFrontUpperLegId ||
+        Id === leftFrontLowerLegId ||
+        Id === neckId ||
+        Id === rightFrontUpperLegId ||
+        Id === rightFrontLowerLegId ||
+        Id === rightBackUpperLegId ||
+        Id === rightBackLowerLegId ||
+        Id === leftBackUpperLegId ||
+        Id === leftBackLowerLegId ||
+        Id === tailId) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[Id], 0, 0, 1));
+    }
+
+    figure[Id].render();
+    if (figure[Id].child != null) traverseHorse(figure[Id].child, translationMatrix);
+    modelViewMatrix = stack.pop();
+    if (figure[Id].sibling != null) traverseHorse(figure[Id].sibling, translationMatrix);
+}
+
+function traverseGate(Id) {
+    if (Id == null) return;
     stack.push(modelViewMatrix);
     modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
+
+    if (Id === rightUpperJointId) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[rightUpperJointId], 0, 1, 0));
+    }
+
+    if (Id === rightLowerJointId) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[rightLowerJointId], 0, 1, 0));
+    }
+
+    if (Id === leftUpperJointId) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[leftUpperJointId], 0, 1, 0));
+    }
+
+    if (Id === leftLowerJointId) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[leftLowerJointId], 0, 1, 0));
+    }
+
     figure[Id].render();
-    if (figure[Id].child != null)
-        traverse(figure[Id].child);
+    if (figure[Id].child != null) traverseGate(figure[Id].child);
     modelViewMatrix = stack.pop();
-    if (figure[Id].sibling != null)
-        traverse(figure[Id].sibling);
+    if (figure[Id].sibling != null) traverseGate(figure[Id].sibling);
 }
 
 function torso() {
@@ -396,7 +497,7 @@ function leftEar() {
 }
 
 function rightPillar() {
-    instanceMatrix = mult(modelViewMatrix, translate(6.0, PillarHeight * -0.5 + 3.65, 2.5) );
+    instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 2.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
@@ -479,6 +580,7 @@ function leftDoorComponent3() {
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
+
 function quad(a, b, c, d) {
     pointsArray.push(basic_vertices[a]);
     pointsArray.push(basic_vertices[b]);
@@ -517,9 +619,11 @@ window.onload = function init() {
 
     instanceMatrix = mat4();
 
-    modelViewMatrix = lookAt(vec3(0.0, 0.0, 30.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
+    modelViewMatrix = lookAt(vec3(0.0, 0.0, 500.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
     projectionMatrix = perspective(60, 1, 0.1, 100);
 
+
+    //projectionMatrix = ortho(-10.0,10.0,-10.0, 10.0,-10.0,10.0);
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
 
@@ -544,19 +648,140 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
+    // 초기 렌더링 호출
     render();
 }
 
+var initialRender = true; // 초기 렌더링 상태를 추적하는 변수입니다.
 
-var render = function() {
+var render = function () {
+    if (initialRender) {
+        modelViewMatrix = mat4();  
 
-    // angle -= 0.0003;
-    // modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
-    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
+        gl.clear(gl.COLOR_BUFFER_BIT);
 
-    gl.clear( gl.COLOR_BUFFER_BIT );
-    traverse(torsoId);
-    traverse(rightPillarId);
-    traverse(leftPillarId);
+        //traverseHorse(torsoId);
+    
+        traverseGate(rightPillarId);
+        traverseGate(leftPillarId);
+
+        setTimeout(function () {
+            initialRender = false; 
+            requestAnimFrame(render); 
+        }, 2000);
+
+        return; 
+    }
+
+    // 모델의 위치와 회전 각도를 업데이트합니다.
+    horseModelPosition[0] += 0.2;
+    angle += 1;
+
+    oscillationAngle += oscillationSpeed;
+    if (oscillationAngle >= 1 || oscillationAngle <= -60) {
+        oscillationSpeed *= -1;
+    }
+
+    oscillationAngle2 += oscillationSpeed2;
+    if (oscillationAngle2 >= 80 || oscillationAngle2 <= -60) {
+        oscillationSpeed2 *= -1;
+    }
+
+    oscillationAngleNeck += oscillationSpeedNeck;
+    if (oscillationAngleNeck >= 10 || oscillationAngleNeck <= -30) {
+        oscillationSpeedNeck *= -1;
+    }
+
+    oscillationAngleRightFrontUpper += oscillationSpeedRightFrontUpper;
+    if (oscillationAngleRightFrontUpper >= 100 || oscillationAngleRightFrontUpper <= -40) {
+        oscillationSpeedRightFrontUpper *= -1;
+    }
+
+    oscillationAngleRightFrontLower += oscillationSpeedRightFrontLower;
+    if (oscillationAngleRightFrontLower >= 1 || oscillationAngleRightFrontLower <= -60) {
+        oscillationSpeedRightFrontLower *= -1;
+    }
+
+    oscillationAngleRightBackUpper += oscillationSpeedRightBackUpper;
+    if (oscillationAngleRightBackUpper >= 40 || oscillationAngleRightBackUpper <= -100) {
+        oscillationSpeedRightBackUpper *= -1;
+    }
+
+    oscillationAngleRightBackLower += oscillationSpeedRightBackLower;
+    if (oscillationAngleRightBackLower >= 60 || oscillationAngleRightBackLower <= -1) {
+        oscillationSpeedRightBackLower *= -1;
+    }
+
+    oscillationAngleLeftBackUpper += oscillationSpeedLeftBackUpper;
+    if (oscillationAngleLeftBackUpper >= 60 || oscillationAngleLeftBackUpper <= -80) {
+        oscillationSpeedLeftBackUpper *= -1;
+    }
+
+    oscillationAngleLeftBackLower += oscillationSpeedLeftBackLower;
+    if (oscillationAngleLeftBackLower >= 60 || oscillationAngleLeftBackLower <= -1) {
+        oscillationSpeedLeftBackLower *= -1;
+    }
+
+    oscillationAngleTail += oscillationSpeedTail;
+    if (oscillationAngleTail >= 20 || oscillationAngleTail <= -1) {
+        oscillationSpeedTail *= -1;
+    }
+
+    oscillationAngleRightUpperJoint += oscillationSpeedRightUpperJoint;
+    if (oscillationAngleRightUpperJoint >= 1) {
+        oscillationSpeedRightUpperJoint *= -1;
+    } else if (oscillationAngleRightUpperJoint <= -100) {
+        oscillationAngleRightUpperJoint = -100;
+        oscillationSpeedRightUpperJoint = 0;
+    }
+
+    oscillationAngleRightLowerJoint += oscillationSpeedRightLowerJoint;
+    if (oscillationAngleRightLowerJoint >= 1) {
+        oscillationSpeedRightLowerJoint *= -1;
+    } else if (oscillationAngleRightLowerJoint <= -100) {
+        oscillationAngleRightLowerJoint = -100;
+        oscillationSpeedRightLowerJoint = 0;
+    }
+
+    oscillationAngleLeftUpperJoint += oscillationSpeedLeftUpperJoint;
+    if (oscillationAngleLeftUpperJoint >= 100) {
+        oscillationSpeedLeftUpperJoint = 0;
+        oscillationAngleLeftUpperJoint = 100;
+    }
+
+    oscillationAngleLeftLowerJoint += oscillationSpeedLeftLowerJoint;
+    if (oscillationAngleLeftLowerJoint >= 100) {
+        oscillationSpeedLeftLowerJoint = 0;
+        oscillationAngleLeftLowerJoint = 100;
+    }
+
+    theta[leftFrontLowerLegId] = oscillationAngle;
+    theta[leftFrontUpperLegId] = oscillationAngle2;
+    theta[neckId] = oscillationAngleNeck;
+    theta[rightFrontUpperLegId] = oscillationAngleRightFrontUpper;
+    theta[rightFrontLowerLegId] = oscillationAngleRightFrontLower;
+    theta[rightBackUpperLegId] = oscillationAngleRightBackUpper;
+    theta[rightBackLowerLegId] = oscillationAngleRightBackLower;
+    theta[leftBackUpperLegId] = oscillationAngleLeftBackUpper;
+    theta[leftBackLowerLegId] = oscillationAngleLeftBackLower;
+    theta[tailId] = oscillationAngleTail;
+    theta[rightUpperJointId] = oscillationAngleRightUpperJoint;
+    theta[rightLowerJointId] = oscillationAngleRightLowerJoint;
+    theta[leftUpperJointId] = oscillationAngleLeftUpperJoint;
+    theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
+
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    
+    // horse 모델 렌더링
+    modelViewMatrix = mat4();  // modelViewMatrix 초기화
+    horseModelPosition[0] += 0.01;  // 말 모델의 x축 위치를 업데이트
+    var translationMatrix = translate(horseModelPosition);
+    traverseHorse(torsoId, translationMatrix);
+    
+    // gate 모델 렌더링
+    modelViewMatrix = mat4();  // modelViewMatrix 초기화
+    traverseGate(rightPillarId);
+    traverseGate(leftPillarId);
+
     requestAnimFrame(render);
 }
