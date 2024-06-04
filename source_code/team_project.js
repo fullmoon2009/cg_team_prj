@@ -22,6 +22,19 @@ var basic_vertices = [
     vec4( 0.5, -0.5, -0.5, 1.0 )
 ];
 
+var texCoordsArray = [];
+
+var texCoord = [
+    vec2(0, 0),
+    vec2(0, 1),
+    vec2(1, 1),
+    vec2(1, 0)
+];
+
+var tBuffer;
+var vTexCoord;
+var texture;
+
 var ortho_left = -10.0;
 var ortho_right = 10.0;
 
@@ -146,8 +159,6 @@ var fixed = -0.01;
 
 var timeBasedTranslation = -0.01 * Date.now();
 
-//-------------------------------------------
-
 function scale4(a, b, c) {
     var result = mat4();
     result[0][0] = a;
@@ -155,9 +166,6 @@ function scale4(a, b, c) {
     result[2][2] = c;
     return result;
 }
-
-//--------------------------------------------
-
 
 function createNode(transform, render, sibling, child){
     var node = {
@@ -168,7 +176,6 @@ function createNode(transform, render, sibling, child){
     }
     return node;
 }
-
 
 function initNodes(Id) {
 
@@ -584,16 +591,23 @@ function leftDoorComponent3() {
 }
 
 
+
 function quad(a, b, c, d) {
     pointsArray.push(basic_vertices[a]);
+    texCoordsArray.push(texCoord[0]);
+
     pointsArray.push(basic_vertices[b]);
+    texCoordsArray.push(texCoord[1]);
+
     pointsArray.push(basic_vertices[c]);
+    texCoordsArray.push(texCoord[2]);
+
     pointsArray.push(basic_vertices[d]);
+    texCoordsArray.push(texCoord[3]);
 }
 
 
-function cube()
-{
+function cube() {
     quad( 1, 0, 3, 2 );
     quad( 2, 3, 7, 6 );
     quad( 3, 0, 4, 7 );
@@ -604,7 +618,6 @@ function cube()
 
 
 window.onload = function init() {
-
     canvas = document.getElementById( "gl-canvas" );
 
     gl = WebGLUtils.setupWebGL( canvas );
@@ -649,11 +662,54 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
-    // 초기 렌더링 호출
+    var texSize = 1024;
+    var image1 = new Array()
+
+    for (var i = 0; i < texSize; i++)
+        image1[i] = new Array();
+
+    for (var i = 0; i < texSize; i++)
+        for (var j = 0; j < texSize; j++)
+            image1[i][j] = new Float32Array(4);
+
+    for (var i = 0; i < texSize; i++)
+        for (var j = 0; j < texSize; j++) {
+            var c = (((i & 0x8) == 0) ^ ((j & 0x8) == 0));
+            image1[i][j] = [c, c, c, 1];
+        }
+
+    var image2 = new Uint8Array(4*texSize*texSize);
+
+    for (var i = 0; i < texSize; i++)
+        for (var j = 0; j < texSize; j++)
+            for(var k =0; k < 4; k++)
+                image2[4*texSize*i + 4*j + k] = 255*image1[i][j][k];
+
+    tBuffer = gl.createBuffer();
+    gl.bindBuffer( gl.ARRAY_BUFFER, tBuffer );
+    gl.bufferData( gl.ARRAY_BUFFER, flatten(texCoordsArray), gl.STATIC_DRAW );
+
+    vTexCoord = gl.getAttribLocation( program, "vTexCoord" );
+    gl.vertexAttribPointer( vTexCoord, 2, gl.FLOAT, false, 0, 0 );
+    gl.enableVertexAttribArray( vTexCoord );
+
+    texture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_LINEAR);
+
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, texSize, texSize, 0, gl.RGBA, gl.UNSIGNED_BYTE, image2);
+    gl.generateMipmap(gl.TEXTURE_2D);
+
     render();
 }
 
-var initialRender = true; // 초기 렌더링 상태를 추적하는 변수입니다.
+var initialRender = true;
 
 var render = function () {
     if (initialRender) {
@@ -667,14 +723,13 @@ var render = function () {
         traverseGate(leftPillarId);
 
         setTimeout(function () {
-            initialRender = false; 
+            initialRender = false;
             requestAnimFrame(render); 
         }, 2000);
 
         return; 
     }
 
-    // 모델의 위치와 회전 각도를 업데이트합니다.
     horseModelPosition[0] += 0.2;
     angle += 1;
 
@@ -792,7 +847,6 @@ var render = function () {
 
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
-
 
     gl.uniformMatrix4fv(gl.getUniformLocation( program, "modelViewMatrix"), false, flatten(modelViewMatrix) );
     gl.uniformMatrix4fv( gl.getUniformLocation( program, "projectionMatrix"), false, flatten(projectionMatrix) );
