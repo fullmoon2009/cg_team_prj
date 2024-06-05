@@ -1,47 +1,48 @@
+<!DOCTYPE html>
 <html>
-<script id = "vertex-shader" type="x-shader/x-vertex">
+<head>
+    <script id="vertex-shader" type="x-shader/x-vertex">
+        attribute  vec4 vPosition;
 
-attribute vec4 vPosition;
-attribute vec4 vColor;
-attribute vec2 vTexCoord;
+        uniform mat4 modelViewMatrix;
+        uniform mat4 projectionMatrix;
 
-uniform mat4 modelViewMatrix;
-uniform mat4 projectionMatrix;
+        void main()
+        {
+            gl_Position = projectionMatrix * modelViewMatrix * vPosition;
+        }
+    </script>
 
-varying vec4 fColor;
-varying vec2 fTexCoord;
+    <script id="fragment-shader" type="x-shader/x-fragment">
+        precision mediump float;
 
-void main() {
-    gl_Position = projectionMatrix * modelViewMatrix * vPosition;
-    fColor = vColor;
-    fTexCoord = vTexCoord;
-}
+        void main()
+        {
+            gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
+        }
+    </script>
 
-</script>
-
-<script id = "fragment-shader" type="x-shader/x-fragment">
-precision mediump float;
-
-varying vec4 fColor;
-varying vec2 fTexCoord;
-
-uniform sampler2D texture;
-
-void main() {
-    gl_FragColor = fColor * texture2D(texture, fTexCoord);
-}
-
-</script>
-
-<script type="text/javascript" src="../Common/webgl-utils.js"></script>
-<script type="text/javascript" src="../Common/initShaders.js"></script>
-<script type="text/javascript" src="../Common/MV.js"></script>
-<script type="text/javascript" src="team_project.js"></script>
-
+    <script type="text/javascript" src="../Common/webgl-utils.js"></script>
+    <script type="text/javascript" src="../Common/initShaders.js"></script>
+    <script type="text/javascript" src="../Common/MV.js"></script>
+    <script type="text/javascript" src="team_project.js"></script>
+</head>
 <body>
 <canvas id="gl-canvas" width="1024" height="1024">
-Oops ... your browser doesn't support the HTML5 canvas element
+    Oops ... your browser doesn't support the HTML5 canvas element
 </canvas>
+<div class="slider-container">
+    <label for="cameraX">Camera X:</label>
+    <input type="range" id="cameraX" min="0" max="50" value="20" step="0.1">
+    <span id="cameraXValue">20.0</span>
+    <br>
+    <label for="cameraY">Camera Y:</label>
+    <input type="range" id="cameraY" min="0" max="50" value="20" step="0.1">
+    <span id="cameraYValue">20.0</span>
+    <br>
+    <label for="cameraZ">Camera Z:</label>
+    <input type="range" id="cameraZ" min="0" max="50" value="20" step="0.1">
+    <span id="cameraZValue">20.0</span>
+</div>
 </body>
-
 </html>

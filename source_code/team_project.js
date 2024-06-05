@@ -31,13 +31,6 @@ var texCoord = [
     vec2(1, 0)
 ];
 
-var tBuffer;
-var vTexCoord;
-var texture;
-
-var ortho_left = -10.0;
-var ortho_right = 10.0;
-
 // for horse
 var torsoId = 0;
 var neckId  = 1;
@@ -90,8 +83,6 @@ var jointHeight = 0.5;
 var jointWidth = 0.5;
 var DoorComponentHeight = 0.25;
 var DoorComponentWidth = 1.5;
-var middleDoorComponentHeight = 1.5;
-var middleDoorComponentWidth = 0.25;
 
 var numHorseNodes = 14;
 var numRightGateNodes = 6;
@@ -623,6 +614,9 @@ window.onload = function init() {
     gl = WebGLUtils.setupWebGL( canvas );
     if ( !gl ) { alert( "WebGL isn't available" ); }
 
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+
     gl.viewport( 0, 0, canvas.width, canvas.height );
     gl.clearColor( 1.0, 1.0, 1.0, 1.0 );
 
@@ -632,8 +626,8 @@ window.onload = function init() {
 
     instanceMatrix = mat4();
 
-    projectionMatrix = ortho(ortho_left,ortho_right,-10.0, 10.0,-10.0,10.0);
-    modelViewMatrix = mat4();
+    modelViewMatrix = lookAt(vec3(0.0, 0.0, 500.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
+    projectionMatrix = perspective(60, 1, 0.1, 100);
 
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
@@ -659,35 +653,15 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
-    var texSize = 64;
-    var image = new Image();
-    image.onload = function() {
-        tBuffer = gl.createBuffer();
-        gl.bindBuffer( gl.ARRAY_BUFFER, tBuffer );
-        gl.bufferData( gl.ARRAY_BUFFER, flatten(texCoordsArray), gl.STATIC_DRAW );
-
-        vTexCoord = gl.getAttribLocation( program, "vTexCoord" );
-        gl.vertexAttribPointer( vTexCoord, 2, gl.FLOAT, false, 0, 0 );
-        gl.enableVertexAttribArray( vTexCoord );
-
-        texture = gl.createTexture();
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture( gl.TEXTURE_2D, texture );
-        gl.texImage2D( gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image );
-    }
-
-    image.src = "texture.jpg";
-
-
-    // gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    // gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    //
-    // gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST_MIPMAP_LINEAR);
-    //
-    // gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    document.getElementById("cameraX").oninput = updateCameraOffset;
+    document.getElementById("cameraY").oninput = updateCameraOffset;
+    document.getElementById("cameraZ").oninput = updateCameraOffset;
 
     render();
 }
+
+var horseSpeed = 0.2;
+var cameraOffset = vec3(20.0, 20.0, 20.0);
 
 var initialRender = true;
 
@@ -710,7 +684,7 @@ var render = function () {
         return; 
     }
 
-    horseModelPosition[0] += 0.2;
+    horseModelPosition[0] += horseSpeed;
     angle += 1;
 
     oscillationAngle += oscillationSpeed;
@@ -807,31 +781,30 @@ var render = function () {
     theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
 
     gl.clear(gl.COLOR_BUFFER_BIT);
-    
+
+    var eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
+    var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
+
     // horse 모델 렌더링
-    modelViewMatrix = mat4();  // modelViewMatrix 초기화
-    horseModelPosition[0] += 0.01;  // 말 모델의 x축 위치를 업데이트
+    modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0,0));
     var translationMatrix = translate(horseModelPosition);
     traverseHorse(torsoId, translationMatrix);
     
     // gate 모델 렌더링
-    modelViewMatrix = mat4();  // modelViewMatrix 초기화
     traverseGate(rightPillarId);
     traverseGate(leftPillarId);
 
-    ortho_left += 0.21;
-    ortho_right += 0.21;
-
-    projectionMatrix = ortho(ortho_left, ortho_right,-10.0, 10.0,-10.0,10.0);
-    modelViewMatrix = mat4();
-
-    modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
-    modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
-
-    gl.uniformMatrix4fv(gl.getUniformLocation( program, "modelViewMatrix"), false, flatten(modelViewMatrix) );
-    gl.uniformMatrix4fv( gl.getUniformLocation( program, "projectionMatrix"), false, flatten(projectionMatrix) );
-
-    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
-
     requestAnimFrame(render);
+}
+
+function updateCameraOffset() {
+    var cameraX = document.getElementById("cameraX").value;
+    var cameraY = document.getElementById("cameraY").value;
+    var cameraZ = document.getElementById("cameraZ").value;
+
+    cameraOffset = vec3(parseFloat(cameraX), parseFloat(cameraY), parseFloat(cameraZ));
+
+    document.getElementById("cameraXValue").textContent = cameraX;
+    document.getElementById("cameraYValue").textContent = cameraY;
+    document.getElementById("cameraZValue").textContent = cameraZ;
 }
