@@ -2096,12 +2096,7 @@ window.onload = function init() {
     document.getElementById("cameraY").oninput = updateCameraOffset;
     document.getElementById("cameraZ").oninput = updateCameraOffset;
 
-    var image = new image();
-    image.src = "texture.jpg";
-    image.onload = function() {
-        render(image);
-    }
-
+    render();
 
 }
 
