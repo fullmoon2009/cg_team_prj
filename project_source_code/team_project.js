@@ -1902,7 +1902,13 @@ window.onload = function init() {
     document.getElementById("cameraY").oninput = updateCameraOffset;
     document.getElementById("cameraZ").oninput = updateCameraOffset;
 
-    render();
+    var image = new image();
+    image.src = "texture.jpg";
+    image.onload = function() {
+        render(image);
+    }
+
+
 }
 
 var horseSpeed = 0.2;
@@ -2121,6 +2127,11 @@ var render = function () {
 
     traverseGate(gate4rightPillarId);
     traverseGate(gate4leftPillarId);
+
+    var texCoordAttribute = gl.getAttribLocation(program, "vTexCoord");
+    var imageLocation = gl.getUniformLocation(program, "u_image");
+
+
 
 
     requestAnimFrame(render);
