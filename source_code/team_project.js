@@ -607,6 +607,9 @@ window.onload = function init() {
     gl = WebGLUtils.setupWebGL( canvas );
     if ( !gl ) { alert( "WebGL isn't available" ); }
 
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+
     gl.viewport( 0, 0, canvas.width, canvas.height );
     gl.clearColor( 1.0, 1.0, 1.0, 1.0 );
 
@@ -648,11 +651,18 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
-    // 초기 렌더링 호출
+    document.getElementById("cameraX").oninput = updateCameraOffset;
+    document.getElementById("cameraY").oninput = updateCameraOffset;
+    document.getElementById("cameraZ").oninput = updateCameraOffset;
+
+    
     render();
 }
 
-var initialRender = true; // 초기 렌더링 상태를 추적하는 변수입니다.
+var horseSpeed = 0.2; 
+var cameraOffset = vec3(20.0, 20.0, 20.0); 
+
+var initialRender = true;
 
 var render = function () {
     if (initialRender) {
@@ -660,8 +670,8 @@ var render = function () {
 
         gl.clear(gl.COLOR_BUFFER_BIT);
 
-        //traverseHorse(torsoId);
-    
+        //traverseHorse(torsoId, mat4());
+
         traverseGate(rightPillarId);
         traverseGate(leftPillarId);
 
@@ -673,8 +683,8 @@ var render = function () {
         return; 
     }
 
-    // 모델의 위치와 회전 각도를 업데이트합니다.
-    horseModelPosition[0] += 0.2;
+    
+    horseModelPosition[0] += horseSpeed;
     angle += 1;
 
     oscillationAngle += oscillationSpeed;
@@ -771,17 +781,33 @@ var render = function () {
     theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
 
     gl.clear(gl.COLOR_BUFFER_BIT);
-    
-    // horse 모델 렌더링
-    modelViewMatrix = mat4();  // modelViewMatrix 초기화
-    horseModelPosition[0] += 0.01;  // 말 모델의 x축 위치를 업데이트
+
+    var eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
+
+    var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
+
+    // 말 모델 렌더링
+    modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0.0));
     var translationMatrix = translate(horseModelPosition);
     traverseHorse(torsoId, translationMatrix);
-    
-    // gate 모델 렌더링
-    modelViewMatrix = mat4();  // modelViewMatrix 초기화
+
+    // 게이트 모델 렌더링
     traverseGate(rightPillarId);
     traverseGate(leftPillarId);
 
     requestAnimFrame(render);
 }
+
+function updateCameraOffset() {
+    var cameraX = document.getElementById("cameraX").value;
+    var cameraY = document.getElementById("cameraY").value;
+    var cameraZ = document.getElementById("cameraZ").value;
+
+    cameraOffset = vec3(parseFloat(cameraX), parseFloat(cameraY), parseFloat(cameraZ));
+
+    document.getElementById("cameraXValue").textContent = cameraX;
+    document.getElementById("cameraYValue").textContent = cameraY;
+    document.getElementById("cameraZValue").textContent = cameraZ;
+}
+
+
