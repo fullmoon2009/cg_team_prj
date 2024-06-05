@@ -5,7 +5,7 @@ var gl;
 var program;
 
 var projectionMatrix;
-var modelViewMatrix;
+var modelViewMatrix = mat4();
 
 var instanceMatrix;
 
@@ -210,16 +210,10 @@ var figure = [];
 
 for( var i=0; i<numHorseNodes+numRightGateNodes+numLeftGateNodes+numHorseNodes+numHorseNodes+numHorseNodes; i++) figure[i] = createNode(null, null, null, null);
 
-var vBuffer;
-var modelViewLoc;
-
 var pointsArray = [];
 var normalsArray = [];
 
-
-// ------------------------------------------------------- //
 //for horse 1
-
 var angleLeftFrontLower = 0; // 왕복 각도
 var angleLeftFrontUpper = 0;
 var speedLeftFrontLower = 1; // 왕복 속도
@@ -261,9 +255,7 @@ var speedLeftUpperJoint = 6;
 var angleLeftLowerJoint = 0;
 var speedLeftLowerJoint = 6;
 
-// -------------------------------------------------------- //
 //for horse 2
-
 var angleLeftFrontLower2 = 0; // 왕복 각도
 var angleLeftFrontUpper2 = 0;
 var speedLeftFrontLower2 = 1.5; // 왕복 속도
@@ -293,11 +285,8 @@ var speedLeftBackLower2 = 1.5;
 var angleTail2 = 0;
 var speedTail2 = 1.5;
 
-
-// ----------------------------------------------------- //
 //for horse 3
-
-var angleLeftFrontLower3 = 0; 
+var angleLeftFrontLower3 = 0;
 var angleLeftFrontUpper3 = 0;
 var speedLeftFrontLower3 = 2; 
 var speedLeftFrontUpper3 = 9;
@@ -326,10 +315,8 @@ var speedLeftBackLower3 = 2;
 var angleTail3 = 0;
 var speedTail3 = 2;
 
-// ----------------------------------------------------- //
 // for horse 4
-
-var angleLeftFrontLower4 = 0; 
+var angleLeftFrontLower4 = 0;
 var angleLeftFrontUpper4 = 0;
 var speedLeftFrontLower4 = 0.5; 
 var speedLeftFrontUpper4 = 5.5;
@@ -360,11 +347,18 @@ var speedTail4 = 0.5;
 
 var lightPosition = vec4(-10, 10, 1500, 0);
 
-var lightAmbient;
-var lightDiffuse;
-var lightSpecular;
+var lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
+var lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
+var lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
 
-var materialAmbient = vec4(1.0, 0.0, 1.0, 1.0);
+// For horses
+var materialAmbient1 = vec4(1.0, 1.0, 1.0, 1.0); // applied the value of rgb about white
+var materialAmbient2 = vec4(0.0, 0.0, 0.0, 1.0); // applied the value of rgb about black
+var materialAmbient3 = vec4(0.59, 0.29, 1.0, 1.0); // applied the value of rgb about brown
+var materialAmbient4 = vec4(0.71, 0.33, 0.64, 1.0); // applied the value of rgb about purple
+
+// For gates
+var materialAmbient5 = vec4(0.5, 0.5, 0.5, 1.0); // applied the value of rgb about black
 var materialDiffuse = vec4(1.0, 0.8, 0.0, 1.0);
 var materialSpecular = vec4(1.0, 0.8, 0.0, 1.0);
 
@@ -372,12 +366,7 @@ var materialShininess = 100.0;
 
 var ambientProduct, diffuseProduct, specularProduct;
 
-// ----------------------------------------------------- //
-
-var modelPosition = 0;
 var fixed = -0.01;
-
-var timeBasedTranslation = -0.01 * Date.now();
 
 function scale4(a, b, c) {
     var result = mat4();
@@ -1029,7 +1018,7 @@ function initNodes(Id) {
 }
 
 
-var modelSpeed = 0.01; // 모든 구성 요소의 이동 속도
+var modelSpeed = 0.01; // 모든 이동 속도
 
 function updatePosition() {
     for (var i = 0; i < numHorseNodes; i++) {
@@ -1043,17 +1032,14 @@ var horseModelPosition3 = vec3(0.0, 0.0, 0.0);
 var horseModelPosition4 = vec3(0.0, 0.0, 0.0);
 
 
-// ----------------------------------------------------------------- //
 // traverse 1
-
 function traverseHorse(Id, translationMatrix) {
     if (Id == null) return;
 
     stack.push(modelViewMatrix);
 
-    // horseModelPosition을 modelViewMatrix에 반영
     // For horse 1
-    if (Id === horse1torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+    if (Id === horse1torsoId) {
         modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]));
     }
 
@@ -1081,17 +1067,14 @@ function traverseHorse(Id, translationMatrix) {
 }
 
 
-// ---------------------------------------------------------------//
 //traverse 2
-
 function traverseHorse2(Id, translationMatrix) {
     if (Id == null) return;
 
     stack.push(modelViewMatrix);
 
-    // horseModelPosition을 modelViewMatrix에 반영
-    // For horse 1
-    if (Id === horse2torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+    // For horse 2
+    if (Id === horse2torsoId) {
         modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition2[0], horseModelPosition2[1], horseModelPosition2[2]));
     }
 
@@ -1120,17 +1103,14 @@ function traverseHorse2(Id, translationMatrix) {
 }
 
 
-// ---------------------------------------------------------------//
 //traverse 3
-
 function traverseHorse3(Id, translationMatrix) {
     if (Id == null) return;
 
     stack.push(modelViewMatrix);
 
-    // horseModelPosition을 modelViewMatrix에 반영
-    // For horse 1
-    if (Id === horse3torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+    // For horse 3
+    if (Id === horse3torsoId) {
         modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition3[0], horseModelPosition3[1], horseModelPosition3[2]));
     }
 
@@ -1159,17 +1139,14 @@ function traverseHorse3(Id, translationMatrix) {
 }
 
 
-// ---------------------------------------------------------------//
 //traverse 4
-
 function traverseHorse4(Id, translationMatrix) {
     if (Id == null) return;
 
     stack.push(modelViewMatrix);
 
-    // horseModelPosition을 modelViewMatrix에 반영
-    // For horse 1
-    if (Id === horse4torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+    // For horse 4
+    if (Id === horse4torsoId) {
         modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition4[0], horseModelPosition4[1], horseModelPosition4[2]));
     }
 
@@ -1197,9 +1174,7 @@ function traverseHorse4(Id, translationMatrix) {
     if (figure[Id].sibling != null) traverseHorse4(figure[Id].sibling, translationMatrix);
 }
 
-// ------------------------------------------------------------------- //
 // traverse gate
-
 function traverseGate(Id) {
     if (Id == null) return;
     stack.push(modelViewMatrix);
@@ -1280,6 +1255,9 @@ function traverseGate(Id) {
 }
 
 function horse1Torso() {
+    ambientProduct = mult(lightAmbient, materialAmbient1);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 0.0) );
     instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*2, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1379,6 +1357,9 @@ function horse1leftEar() {
 
 // For horse 2
 function horse2Torso() {
+    ambientProduct = mult(lightAmbient, materialAmbient2);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 10.0) );
     instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*2, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1478,6 +1459,9 @@ function horse2leftEar() {
 
 // For horse 3
 function horse3Torso() {
+    ambientProduct = mult(lightAmbient, materialAmbient3);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 20.0) );
     instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*2, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1577,6 +1561,9 @@ function horse3leftEar() {
 
 // For horse 4
 function horse4Torso() {
+    ambientProduct = mult(lightAmbient, materialAmbient4);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 30.0) );
     instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*2, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1676,6 +1663,9 @@ function horse4leftEar() {
 
 // For gate 1
 function gate1rightPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 2.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1718,6 +1708,9 @@ function gate1rightDoorComponent3() {
 }
 
 function gate1leftPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0, PillarHeight * -0.5 + 3.65, -2.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1761,6 +1754,9 @@ function gate1leftDoorComponent3() {
 
 // For gate 2
 function gate2rightPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 12.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1803,6 +1799,9 @@ function gate2rightDoorComponent3() {
 }
 
 function gate2leftPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0, PillarHeight * -0.5 + 3.65, 8.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1846,6 +1845,9 @@ function gate2leftDoorComponent3() {
 
 // For gate 3
 function gate3rightPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 22.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1888,6 +1890,9 @@ function gate3rightDoorComponent3() {
 }
 
 function gate3leftPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0, PillarHeight * -0.5 + 3.65, 18.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1931,6 +1936,9 @@ function gate3leftDoorComponent3() {
 
 // For gate 4
 function gate4rightPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 32.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -1973,6 +1981,9 @@ function gate4rightDoorComponent3() {
 }
 
 function gate4leftPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient5);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0, PillarHeight * -0.5 + 3.65, 28.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -2029,7 +2040,6 @@ function quad(a, b, c, d) {
 
     pointsArray.push(basic_vertices[c]);
     normalsArray.push(normal);
-    // normalsArray.push(normal);
 
     pointsArray.push(basic_vertices[d]);
     normalsArray.push(normal);
@@ -2053,7 +2063,6 @@ window.onload = function init() {
     gl = WebGLUtils.setupWebGL( canvas );
     if ( !gl ) { alert( "WebGL isn't available" ); }
 
-    // gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
 
     gl.viewport( 0, 0, canvas.width, canvas.height );
@@ -2103,11 +2112,9 @@ window.onload = function init() {
     lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
     lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
 
-    ambientProduct = mult(lightAmbient, materialAmbient);
     diffuseProduct = mult(lightDiffuse, materialDiffuse);
     specularProduct = mult(lightSpecular, materialSpecular);
 
-    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
     gl.uniform4fv(gl.getUniformLocation(program, "diffuseProduct"), flatten(diffuseProduct) );
     gl.uniform4fv(gl.getUniformLocation(program, "specularProduct"), flatten(specularProduct) );
     gl.uniform4fv(gl.getUniformLocation(program, "lightPosition"), flatten(lightPosition) );
@@ -2150,11 +2157,6 @@ var render = function () {
 
         gl.clear(gl.COLOR_BUFFER_BIT);
 
-        //traverseHorse(horse1torsoId);
-        //traverseHorse2(horse2torsoId);
-        //traverseHorse3(horse3torsoId);
-        //traverseHorse4(horse4torsoId);
-
         traverseGate(gate1rightPillarId);
         traverseGate(gate1leftPillarId);
 
@@ -2177,10 +2179,8 @@ var render = function () {
 
 
     // for each horse's speed
-
-
-    var minSpeed = 0.1; // 
-    var maxSpeed = 1; // 
+    var minSpeed = 0.1;
+    var maxSpeed = 1;
 
     function getRandomSpeed(min, max) {
         return Math.random() * (max - min) + min;
@@ -2193,9 +2193,7 @@ var render = function () {
 
     angle += 1;
 
-    // ------------------------------------------------- //
     // for horse 1
-
     angleLeftFrontLower += speedLeftFrontLower;
     if (angleLeftFrontLower >= 1 || angleLeftFrontLower <= -60) {
         speedLeftFrontLower *= -1;
@@ -2246,9 +2244,7 @@ var render = function () {
         speedTail *= -1;
     }
 
-    // --------------------------------------------------------------- //
     // for horse 2
-
     angleLeftFrontLower2 += speedLeftFrontLower2;
     if (angleLeftFrontLower2 >= 1 || angleLeftFrontLower2 <= -60) {
         speedLeftFrontLower2 *= -1;
@@ -2299,9 +2295,7 @@ var render = function () {
         speedTail2 *= -1;
     }
 
-    // --------------------------------------------------------------- //
     // for horse 3
-3
     angleLeftFrontLower3 += speedLeftFrontLower3;
     if (angleLeftFrontLower3 >= 1 || angleLeftFrontLower3 <= -60) {
         speedLeftFrontLower3 *= -1;
@@ -2352,9 +2346,7 @@ var render = function () {
         speedTail3 *= -1;
     }
 
-    // --------------------------------------------------------------- //
     // for horse 4
-
     angleLeftFrontLower4 += speedLeftFrontLower4;
     if (angleLeftFrontLower4 >= 1 || angleLeftFrontLower4 <= -60) {
         speedLeftFrontLower4 *= -1;
@@ -2405,9 +2397,6 @@ var render = function () {
         speedTail4 *= -1;
     }
 
-    // --------------------------------------------------------------- //
-
-
     // For horse 1
     theta[horse1leftFrontLowerLegId] = angleLeftFrontLower;
     theta[horse1leftFrontUpperLegId] = angleLeftFrontUpper;
@@ -2455,9 +2444,6 @@ var render = function () {
     theta[horse4leftBackUpperLegId] = angleLeftBackUpper4;
     theta[horse4leftBackLowerLegId] = angleLeftBackLower4;
     theta[horse4tailId] = angleTail4;
-
-
-
 
     angleRightUpperJoint += speedRightUpperJoint;
     if (angleRightUpperJoint >= 1) {
@@ -2511,13 +2497,10 @@ var render = function () {
     theta[gate4leftUpperJointId] = angleLeftUpperJoint;
     theta[gate4leftLowerJointId] = angleLeftLowerJoint;
 
-
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
- 
 
     var eye, at;
-
     if(cameraPos == true) {
         eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
         at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
@@ -2528,9 +2511,6 @@ var render = function () {
         at = vec3(400, 0, 0);
     }
 
-
-    // horse 모델 렌더링
-    // modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0,0));
     modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0.0));
     var translationMatrix = translate(horseModelPosition);
     traverseHorse(horse1torsoId, translationMatrix);
@@ -2538,7 +2518,6 @@ var render = function () {
     traverseHorse3(horse3torsoId, translationMatrix);
     traverseHorse4(horse4torsoId, translationMatrix);
 
-    // gate 모델 렌더링
     traverseGate(gate1rightPillarId);
     traverseGate(gate1leftPillarId);
 
@@ -2550,8 +2529,6 @@ var render = function () {
 
     traverseGate(gate4rightPillarId);
     traverseGate(gate4leftPillarId);
-
-    //console.log(horseModelPosition[0]);
 
     requestAnimFrame(render);
 }
