@@ -22,15 +22,6 @@ var basic_vertices = [
     vec4( 0.5, -0.5, -0.5, 1.0 )
 ];
 
-var texCoordsArray = [];
-
-var texCoord = [
-    vec2(0, 0),
-    vec2(0, 1),
-    vec2(1, 1),
-    vec2(1, 0)
-];
-
 // for horse1
 var horse1torsoId = 0;
 var horse1neckId  = 1;
@@ -367,7 +358,7 @@ var speedLeftBackLower4 = 0.5;
 var angleTail4 = 0;
 var speedTail4 = 0.5;
 
-var lightPosition = vec4(0, 0, -5, 0);
+var lightPosition = vec4(-10, 10, 1500, 0);
 
 var lightAmbient;
 var lightDiffuse;
@@ -2027,17 +2018,21 @@ function gate4leftDoorComponent3() {
 
 function quad(a, b, c, d) {
     var normal = vec3(cross(subtract(basic_vertices[b], basic_vertices[a]), subtract(basic_vertices[c], basic_vertices[b])));
+    normal = normalize(normal);
 
     pointsArray.push(basic_vertices[a]);
     normalsArray.push(normal);
 
     pointsArray.push(basic_vertices[b]);
     normalsArray.push(normal);
+    normalsArray.push(normal);
 
     pointsArray.push(basic_vertices[c]);
     normalsArray.push(normal);
+    // normalsArray.push(normal);
 
     pointsArray.push(basic_vertices[d]);
+    normalsArray.push(normal);
     normalsArray.push(normal);
 }
 
@@ -2058,7 +2053,7 @@ window.onload = function init() {
     gl = WebGLUtils.setupWebGL( canvas );
     if ( !gl ) { alert( "WebGL isn't available" ); }
 
-    gl.enable(gl.DEPTH_TEST);
+    // gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
 
     gl.viewport( 0, 0, canvas.width, canvas.height );
@@ -2071,7 +2066,7 @@ window.onload = function init() {
     instanceMatrix = mat4();
 
     modelViewMatrix = lookAt(vec3(0.0, 0.0, 50.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
-    projectionMatrix = perspective(60, 1, 0.0001, 10000);
+    projectionMatrix = perspective(60, 1, 0.001, 1000);
 
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
@@ -2104,7 +2099,7 @@ window.onload = function init() {
     gl.vertexAttribPointer( vPosition, 4, gl.FLOAT, false, 0, 0 );
     gl.enableVertexAttribArray( vPosition );
 
-    lightAmbient = vec4(0.2, 0.2, 0.2, 1.0);
+    lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
     lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
     lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
 
