@@ -96,38 +96,15 @@ var pointsArray = [];
 
 var oscillationAngle = 0; // 왕복 각도
 var oscillationAngle2 = 0;
-var oscillationSpeed = 1; // 왕복 속도
-var oscillationSpeed2 = 7;
-
 var oscillationAngleNeck = 1; // 왕복 각도
-var oscillationSpeedNeck = 1;
-
 var oscillationAngleRightFrontUpper = 20; // 왕복 각도
-var oscillationSpeedRightFrontUpper = 7;
-
 var oscillationAngleRightFrontLower = 0; // 왕복 각도
-var oscillationSpeedRightFrontLower = 1;
-
 var oscillationAngleRightBackUpper = 0;
-var oscillationSpeedRightBackUpper = 7;
-
 var oscillationAngleRightBackLower = 0;
-var oscillationSpeedRightBackLower = 1; 
-
 var oscillationAngleLeftBackUpper = 20;
-var oscillationSpeedLeftBackUpper = 7;
-
 var oscillationAngleLeftBackLower = 0;
-var oscillationSpeedLeftBackLower = 1;
-
 var oscillationAngleTail = 0;
-var oscillationSpeedTail = 1;
-
 var fixed = -0.01;
-
-var activeBtn1 = true;
-var activeBtn2 = false;
-var activeBtn3 = false;
 
 function scale4(a, b, c) {
     var result = mat4();
