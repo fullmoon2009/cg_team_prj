@@ -354,13 +354,13 @@ var lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
 // For horses
 var materialAmbient1 = vec4(1.0, 1.0, 1.0, 1.0); // applied the value of rgb about white
 var materialAmbient2 = vec4(0.0, 0.0, 0.0, 1.0); // applied the value of rgb about black
-var materialAmbient3 = vec4(0.59, 0.29, 1.0, 1.0); // applied the value of rgb about brown
+var materialAmbient3 = vec4(0.29, 0.09, 0.0, 1.0); // applied the value of rgb about brown
 var materialAmbient4 = vec4(0.71, 0.33, 0.64, 1.0); // applied the value of rgb about purple
 
 // For gates
-var materialAmbient5 = vec4(0.5, 0.5, 0.5, 1.0); // applied the value of rgb about black
-var materialDiffuse = vec4(1.0, 0.8, 0.0, 1.0);
-var materialSpecular = vec4(1.0, 0.8, 0.0, 1.0);
+var materialAmbient5 = vec4(0.5, 0.5, 0.5, 1.0); // applied the value of rgb about gray
+var materialDiffuse = vec4(0.6, 0.6, 0.6, 1.0);
+var materialSpecular = vec4(0.7, 0.7, 0.7, 1.0);
 
 var materialShininess = 100.0;
 
