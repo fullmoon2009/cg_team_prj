@@ -605,6 +605,10 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
+    document.getElementById("cameraX").oninput = updateCameraOffset;
+    document.getElementById("cameraY").oninput = updateCameraOffset;
+    document.getElementById("cameraZ").oninput = updateCameraOffset;
+
     render();
 }
 
@@ -620,30 +624,34 @@ var render = function () {
 
     oscillationAngleRightUpperJoint += oscillationSpeedRightUpperJoint;
     if (oscillationAngleRightUpperJoint >= 1) {
-        oscillationSpeedRightUpperJoint *= -1;
+        oscillationSpeedRightUpperJoint += -1;
     } else if (oscillationAngleRightUpperJoint <= -100) {
         oscillationAngleRightUpperJoint = -100;
-        oscillationSpeedRightUpperJoint = 0;
+        oscillationSpeedRightUpperJoint += 1;
     }
 
     oscillationAngleRightLowerJoint += oscillationSpeedRightLowerJoint;
     if (oscillationAngleRightLowerJoint >= 1) {
-        oscillationSpeedRightLowerJoint *= -1;
+        oscillationSpeedRightLowerJoint += -1;
     } else if (oscillationAngleRightLowerJoint <= -100) {
         oscillationAngleRightLowerJoint = -100;
-        oscillationSpeedRightLowerJoint = 0;
+        oscillationSpeedRightLowerJoint += 1;
     }
 
     oscillationAngleLeftUpperJoint += oscillationSpeedLeftUpperJoint;
     if (oscillationAngleLeftUpperJoint >= 100) {
-        oscillationSpeedLeftUpperJoint = 0;
+        oscillationSpeedLeftUpperJoint += -1;
         oscillationAngleLeftUpperJoint = 100;
+    } else if (oscillationAngleLeftUpperJoint <= -1) {
+        oscillationSpeedLeftUpperJoint += 1;
     }
 
     oscillationAngleLeftLowerJoint += oscillationSpeedLeftLowerJoint;
     if (oscillationAngleLeftLowerJoint >= 100) {
-        oscillationSpeedLeftLowerJoint = 0;
+        oscillationSpeedLeftLowerJoint += -1;
         oscillationAngleLeftLowerJoint = 100;
+    } else if (oscillationAngleLeftLowerJoint <= -1) {
+        oscillationSpeedLeftLowerJoint += 1;
     }
 
     theta[rightUpperJointId] = oscillationAngleRightUpperJoint;
@@ -664,4 +672,16 @@ var render = function () {
     traverseGate(leftPillarId);
 
     requestAnimFrame(render);
+}
+
+function updateCameraOffset() {
+    var cameraX = document.getElementById("cameraX").value;
+    var cameraY = document.getElementById("cameraY").value;
+    var cameraZ = document.getElementById("cameraZ").value;
+
+    cameraOffset = vec3(parseFloat(cameraX), parseFloat(cameraY), parseFloat(cameraZ));
+
+    document.getElementById("cameraXValue").textContent = cameraX;
+    document.getElementById("cameraYValue").textContent = cameraY;
+    document.getElementById("cameraZValue").textContent = cameraZ;
 }

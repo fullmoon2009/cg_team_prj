@@ -622,6 +622,10 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
+    document.getElementById("cameraX").oninput = updateCameraOffset;
+    document.getElementById("cameraY").oninput = updateCameraOffset;
+    document.getElementById("cameraZ").oninput = updateCameraOffset;
+
     render();
 }
 
@@ -707,4 +711,16 @@ var render = function () {
     traverseHorse(torsoId, translationMatrix);
 
     requestAnimFrame(render);
+}
+
+function updateCameraOffset() {
+    var cameraX = document.getElementById("cameraX").value;
+    var cameraY = document.getElementById("cameraY").value;
+    var cameraZ = document.getElementById("cameraZ").value;
+
+    cameraOffset = vec3(parseFloat(cameraX), parseFloat(cameraY), parseFloat(cameraZ));
+
+    document.getElementById("cameraXValue").textContent = cameraX;
+    document.getElementById("cameraYValue").textContent = cameraY;
+    document.getElementById("cameraZValue").textContent = cameraZ;
 }
