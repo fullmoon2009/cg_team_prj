@@ -2099,6 +2099,7 @@ window.onload = function init() {
     document.getElementById("cameraZ").oninput = updateCameraOffset;
     
     render();
+
 }
 
 var cameraOffset = vec3(20.0, 20.0, 20.0);
@@ -2513,6 +2514,7 @@ var render = function () {
     traverseGate(gate4leftPillarId);
 
     //console.log(horseModelPosition[0]);
+
     requestAnimFrame(render);
 }
 
