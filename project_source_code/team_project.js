@@ -224,46 +224,149 @@ var modelViewLoc;
 
 var pointsArray = [];
 
-var oscillationAngle = 0; // 왕복 각도
-var oscillationAngle2 = 0;
-var oscillationSpeed = 1; // 왕복 속도
-var oscillationSpeed2 = 7;
+// ------------------------------------------------------- //
+//for horse 1
 
-var oscillationAngleNeck = 1; // 왕복 각도
-var oscillationSpeedNeck = 1;
+var angleLeftFrontLower = 0; // 왕복 각도
+var angleLeftFrontUpper = 0;
+var speedLeftFrontLower = 1; // 왕복 속도
+var speedLeftFrontUpper = 7;
 
-var oscillationAngleRightFrontUpper = 20; // 왕복 각도
-var oscillationSpeedRightFrontUpper = 7;
+var angleNeck = 1; // 왕복 각도
+var speedNeck = 1;
 
-var oscillationAngleRightFrontLower = 0; // 왕복 각도
-var oscillationSpeedRightFrontLower = 1;
+var angleRightFrontUpper = 20; // 왕복 각도
+var speedRightFrontUpper = 7;
 
-var oscillationAngleRightBackUpper = 0;
-var oscillationSpeedRightBackUpper = 7;
+var angleRightFrontLower = 0; // 왕복 각도
+var speedRightFrontLower = 1;
 
-var oscillationAngleRightBackLower = 0;
-var oscillationSpeedRightBackLower = 1;
+var angleRightBackUpper = 0;
+var speedRightBackUpper = 7;
 
-var oscillationAngleLeftBackUpper = 20;
-var oscillationSpeedLeftBackUpper = 7;
+var angleRightBackLower = 0;
+var speedRightBackLower = 1;
 
-var oscillationAngleLeftBackLower = 0;
-var oscillationSpeedLeftBackLower = 1;
+var angleLeftBackUpper = 20;
+var speedLeftBackUpper = 7;
 
-var oscillationAngleTail = 0;
-var oscillationSpeedTail = 1;
+var angleLeftBackLower = 0;
+var speedLeftBackLower = 1;
 
-var oscillationAngleRightUpperJoint = 0;
-var oscillationSpeedRightUpperJoint = 6;
+var angleTail = 0;
+var speedTail = 1;
 
-var oscillationAngleRightLowerJoint = 0;
-var oscillationSpeedRightLowerJoint = 6;
+var angleRightUpperJoint = 0;
+var speedRightUpperJoint = 6;
 
-var oscillationAngleLeftUpperJoint = 0;
-var oscillationSpeedLeftUpperJoint = 6;
+var angleRightLowerJoint = 0;
+var speedRightLowerJoint = 6;
 
-var oscillationAngleLeftLowerJoint = 0;
-var oscillationSpeedLeftLowerJoint = 6;
+var angleLeftUpperJoint = 0;
+var speedLeftUpperJoint = 6;
+
+var angleLeftLowerJoint = 0;
+var speedLeftLowerJoint = 6;
+
+// -------------------------------------------------------- //
+//for horse 2
+
+var angleLeftFrontLower2 = 0; // 왕복 각도
+var angleLeftFrontUpper2 = 0;
+var speedLeftFrontLower2 = 1.5; // 왕복 속도
+var speedLeftFrontUpper2 = 8;
+
+var angleNeck2 = 1.5; // 왕복 각도
+var speedNeck2 = 1.5;
+
+var angleRightFrontUpper2 = 20; // 왕복 각도
+var speedRightFrontUpper2 = 8;
+
+var angleRightFrontLower2 = 0; // 왕복 각도
+var speedRightFrontLower2 = 1.5;
+
+var angleRightBackUpper2 = 0;
+var speedRightBackUpper2 = 8;
+
+var angleRightBackLower2 = 0;
+var speedRightBackLower2 = 1.5;
+
+var angleLeftBackUpper2 = 20;
+var speedLeftBackUpper2 = 8;
+
+var angleLeftBackLower2 = 0;
+var speedLeftBackLower2 = 1.5;
+
+var angleTail2 = 0;
+var speedTail2 = 1.5;
+
+
+// ----------------------------------------------------- //
+//for horse 3
+
+var angleLeftFrontLower3 = 0; 
+var angleLeftFrontUpper3 = 0;
+var speedLeftFrontLower3 = 2; 
+var speedLeftFrontUpper3 = 9;
+
+var angleNeck3 = 1; 
+var speedNeck3 = 2;
+
+var angleRightFrontUpper3 = 20; 
+var speedRightFrontUpper3 = 9;
+
+var angleRightFrontLower3 = 0; 
+var speedRightFrontLower3 = 2;
+
+var angleRightBackUpper3 = 0;
+var speedRightBackUpper3 = 9;
+
+var angleRightBackLower3 = 0;
+var speedRightBackLower3 = 2;
+
+var angleLeftBackUpper3 = 20;
+var speedLeftBackUpper3 = 9;
+
+var angleLeftBackLower3 = 0;
+var speedLeftBackLower3 = 2;
+
+var angleTail3 = 0;
+var speedTail3 = 2;
+
+// ----------------------------------------------------- //
+// for horse 4
+
+var angleLeftFrontLower4 = 0; 
+var angleLeftFrontUpper4 = 0;
+var speedLeftFrontLower4 = 0.5; 
+var speedLeftFrontUpper4 = 5.5;
+
+var angleNeck4 = 1; 
+var speedNeck4 = 0.5;
+
+var angleRightFrontUpper4 = 20; 
+var speedRightFrontUpper4 = 5.5;
+
+var angleRightFrontLower4 = 0; 
+var speedRightFrontLower4 = 0.5;
+
+var angleRightBackUpper4 = 0;
+var speedRightBackUpper4 = 5.5;
+
+var angleRightBackLower4 = 0;
+var speedRightBackLower4 = 0.5;
+
+var angleLeftBackUpper4 = 20;
+var speedLeftBackUpper4 = 5.5;
+
+var angleLeftBackLower4 = 0;
+var speedLeftBackLower4 = 0.5;
+
+var angleTail4 = 0;
+var speedTail4 = 0.5;
+
+
+// ----------------------------------------------------- //
 
 var modelPosition = 0;
 var fixed = -0.01;
@@ -929,6 +1032,13 @@ function updatePosition() {
 }
 
 var horseModelPosition = vec3(0.0, 0.0, 0.0);
+var horseModelPosition2 = vec3(0.0, 0.0, 0.0);
+var horseModelPosition3 = vec3(0.0, 0.0, 0.0);
+var horseModelPosition4 = vec3(0.0, 0.0, 0.0);
+
+
+// ----------------------------------------------------------------- //
+// traverse 1
 
 function traverseHorse(Id, translationMatrix) {
     if (Id == null) return;
@@ -953,8 +1063,35 @@ function traverseHorse(Id, translationMatrix) {
         Id === horse1rightBackLowerLegId ||
         Id === horse1leftBackUpperLegId ||
         Id === horse1leftBackLowerLegId ||
-        Id === horse1tailId ||
+        Id === horse1tailId 
+    ) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[Id], 0, 0, 1));
+    }
 
+    figure[Id].render();
+    if (figure[Id].child != null) traverseHorse(figure[Id].child, translationMatrix);
+    modelViewMatrix = stack.pop();
+    if (figure[Id].sibling != null) traverseHorse(figure[Id].sibling, translationMatrix);
+}
+
+
+// ---------------------------------------------------------------//
+//traverse 2
+
+function traverseHorse2(Id, translationMatrix) {
+    if (Id == null) return;
+
+    stack.push(modelViewMatrix);
+
+    // horseModelPosition을 modelViewMatrix에 반영
+    // For horse 1
+    if (Id === horse2torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition2[0], horseModelPosition2[1], horseModelPosition2[2]));
+    }
+
+    modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
+
+    if (
         // For horse 2
         Id === horse2leftFrontUpperLegId ||
         Id === horse2leftFrontLowerLegId ||
@@ -965,8 +1102,35 @@ function traverseHorse(Id, translationMatrix) {
         Id === horse2rightBackLowerLegId ||
         Id === horse2leftBackUpperLegId ||
         Id === horse2leftBackLowerLegId ||
-        Id === horse2tailId ||
+        Id === horse2tailId 
+    ) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[Id], 0, 0, 1));
+    }
 
+    figure[Id].render();
+    if (figure[Id].child != null) traverseHorse2(figure[Id].child, translationMatrix);
+    modelViewMatrix = stack.pop();
+    if (figure[Id].sibling != null) traverseHorse2(figure[Id].sibling, translationMatrix);
+}
+
+
+// ---------------------------------------------------------------//
+//traverse 3
+
+function traverseHorse3(Id, translationMatrix) {
+    if (Id == null) return;
+
+    stack.push(modelViewMatrix);
+
+    // horseModelPosition을 modelViewMatrix에 반영
+    // For horse 1
+    if (Id === horse3torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition3[0], horseModelPosition3[1], horseModelPosition3[2]));
+    }
+
+    modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
+
+    if (
         // For horse 3
         Id === horse3leftFrontUpperLegId ||
         Id === horse3leftFrontLowerLegId ||
@@ -977,8 +1141,35 @@ function traverseHorse(Id, translationMatrix) {
         Id === horse3rightBackLowerLegId ||
         Id === horse3leftBackUpperLegId ||
         Id === horse3leftBackLowerLegId ||
-        Id === horse3tailId ||
+        Id === horse3tailId
+    ) {
+        modelViewMatrix = mult(modelViewMatrix, rotate(theta[Id], 0, 0, 1));
+    }
 
+    figure[Id].render();
+    if (figure[Id].child != null) traverseHorse3(figure[Id].child, translationMatrix);
+    modelViewMatrix = stack.pop();
+    if (figure[Id].sibling != null) traverseHorse3(figure[Id].sibling, translationMatrix);
+}
+
+
+// ---------------------------------------------------------------//
+//traverse 4
+
+function traverseHorse4(Id, translationMatrix) {
+    if (Id == null) return;
+
+    stack.push(modelViewMatrix);
+
+    // horseModelPosition을 modelViewMatrix에 반영
+    // For horse 1
+    if (Id === horse4torsoId) {  // 말 모델의 루트 노드가 torsoId라고 가정합니다.
+        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition4[0], horseModelPosition4[1], horseModelPosition4[2]));
+    }
+
+    modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
+
+    if (
         // For horse 4
         Id === horse4leftFrontUpperLegId ||
         Id === horse4leftFrontLowerLegId ||
@@ -995,10 +1186,13 @@ function traverseHorse(Id, translationMatrix) {
     }
 
     figure[Id].render();
-    if (figure[Id].child != null) traverseHorse(figure[Id].child, translationMatrix);
+    if (figure[Id].child != null) traverseHorse4(figure[Id].child, translationMatrix);
     modelViewMatrix = stack.pop();
-    if (figure[Id].sibling != null) traverseHorse(figure[Id].sibling, translationMatrix);
+    if (figure[Id].sibling != null) traverseHorse4(figure[Id].sibling, translationMatrix);
 }
+
+// ------------------------------------------------------------------- //
+// traverse gate
 
 function traverseGate(Id) {
     if (Id == null) return;
@@ -1911,7 +2105,6 @@ window.onload = function init() {
 
 }
 
-var horseSpeed = 0.2;
 var cameraOffset = vec3(20.0, 20.0, 20.0);
 
 var initialRender = true;
@@ -1923,9 +2116,9 @@ var render = function () {
         gl.clear(gl.COLOR_BUFFER_BIT);
 
         traverseHorse(horse1torsoId);
-        traverseHorse(horse2torsoId);
-        traverseHorse(horse3torsoId);
-        traverseHorse(horse4torsoId);
+        traverseHorse2(horse2torsoId);
+        traverseHorse3(horse3torsoId);
+        traverseHorse4(horse4torsoId);
 
         traverseGate(gate1rightPillarId);
         traverseGate(gate1leftPillarId);
@@ -1947,158 +2140,341 @@ var render = function () {
         return;
     }
 
-    horseModelPosition[0] += horseSpeed;
+
+    // for each horse's speed
+
+
+    var minSpeed = 0.1; // 
+    var maxSpeed = 1; // 
+
+    function getRandomSpeed(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    horseModelPosition[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horseModelPosition2[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horseModelPosition3[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horseModelPosition4[0] += getRandomSpeed(minSpeed, maxSpeed);
+
     angle += 1;
 
-    oscillationAngle += oscillationSpeed;
-    if (oscillationAngle >= 1 || oscillationAngle <= -60) {
-        oscillationSpeed *= -1;
+    // ------------------------------------------------- //
+    // for horse 1
+
+    angleLeftFrontLower += speedLeftFrontLower;
+    if (angleLeftFrontLower >= 1 || angleLeftFrontLower <= -60) {
+        speedLeftFrontLower *= -1;
     }
 
-    oscillationAngle2 += oscillationSpeed2;
-    if (oscillationAngle2 >= 80 || oscillationAngle2 <= -60) {
-        oscillationSpeed2 *= -1;
+    angleLeftFrontUpper += speedLeftFrontUpper;
+    if (angleLeftFrontUpper >= 80 || angleLeftFrontUpper <= -60) {
+        speedLeftFrontUpper *= -1;
     }
 
-    oscillationAngleNeck += oscillationSpeedNeck;
-    if (oscillationAngleNeck >= 10 || oscillationAngleNeck <= -30) {
-        oscillationSpeedNeck *= -1;
+    angleNeck += speedNeck;
+    if (angleNeck >= 10 || angleNeck <= -30) {
+        speedNeck *= -1;
     }
 
-    oscillationAngleRightFrontUpper += oscillationSpeedRightFrontUpper;
-    if (oscillationAngleRightFrontUpper >= 100 || oscillationAngleRightFrontUpper <= -40) {
-        oscillationSpeedRightFrontUpper *= -1;
+    angleRightFrontUpper += speedRightFrontUpper;
+    if (angleRightFrontUpper >= 100 || angleRightFrontUpper <= -40) {
+        speedRightFrontUpper *= -1;
     }
 
-    oscillationAngleRightFrontLower += oscillationSpeedRightFrontLower;
-    if (oscillationAngleRightFrontLower >= 1 || oscillationAngleRightFrontLower <= -60) {
-        oscillationSpeedRightFrontLower *= -1;
+    angleRightFrontLower += speedRightFrontLower;
+    if (angleRightFrontLower >= 1 || angleRightFrontLower <= -60) {
+        speedRightFrontLower *= -1;
     }
 
-    oscillationAngleRightBackUpper += oscillationSpeedRightBackUpper;
-    if (oscillationAngleRightBackUpper >= 40 || oscillationAngleRightBackUpper <= -100) {
-        oscillationSpeedRightBackUpper *= -1;
+    angleRightBackUpper += speedRightBackUpper;
+    if (angleRightBackUpper >= 40 || angleRightBackUpper <= -100) {
+        speedRightBackUpper *= -1;
     }
 
-    oscillationAngleRightBackLower += oscillationSpeedRightBackLower;
-    if (oscillationAngleRightBackLower >= 60 || oscillationAngleRightBackLower <= -1) {
-        oscillationSpeedRightBackLower *= -1;
+    angleRightBackLower += speedRightBackLower;
+    if (angleRightBackLower >= 60 || angleRightBackLower <= -1) {
+        speedRightBackLower *= -1;
     }
 
-    oscillationAngleLeftBackUpper += oscillationSpeedLeftBackUpper;
-    if (oscillationAngleLeftBackUpper >= 60 || oscillationAngleLeftBackUpper <= -80) {
-        oscillationSpeedLeftBackUpper *= -1;
+    angleLeftBackUpper += speedLeftBackUpper;
+    if (angleLeftBackUpper >= 60 || angleLeftBackUpper <= -80) {
+        speedLeftBackUpper *= -1;
     }
 
-    oscillationAngleLeftBackLower += oscillationSpeedLeftBackLower;
-    if (oscillationAngleLeftBackLower >= 60 || oscillationAngleLeftBackLower <= -1) {
-        oscillationSpeedLeftBackLower *= -1;
+    angleLeftBackLower += speedLeftBackLower;
+    if (angleLeftBackLower >= 60 || angleLeftBackLower <= -1) {
+        speedLeftBackLower *= -1;
     }
 
-    oscillationAngleTail += oscillationSpeedTail;
-    if (oscillationAngleTail >= 20 || oscillationAngleTail <= -1) {
-        oscillationSpeedTail *= -1;
+    angleTail += speedTail;
+    if (angleTail >= 20 || angleTail <= -1) {
+        speedTail *= -1;
     }
 
-    oscillationAngleRightUpperJoint += oscillationSpeedRightUpperJoint;
-    if (oscillationAngleRightUpperJoint >= 1) {
-        oscillationSpeedRightUpperJoint *= -1;
-    } else if (oscillationAngleRightUpperJoint <= -100) {
-        oscillationAngleRightUpperJoint = -100;
-        oscillationSpeedRightUpperJoint = 0;
+    // --------------------------------------------------------------- //
+    // for horse 2
+
+    angleLeftFrontLower2 += speedLeftFrontLower2;
+    if (angleLeftFrontLower2 >= 1 || angleLeftFrontLower2 <= -60) {
+        speedLeftFrontLower2 *= -1;
     }
 
-    oscillationAngleRightLowerJoint += oscillationSpeedRightLowerJoint;
-    if (oscillationAngleRightLowerJoint >= 1) {
-        oscillationSpeedRightLowerJoint *= -1;
-    } else if (oscillationAngleRightLowerJoint <= -100) {
-        oscillationAngleRightLowerJoint = -100;
-        oscillationSpeedRightLowerJoint = 0;
+    angleLeftFrontUpper2 += speedLeftFrontUpper2;
+    if (angleLeftFrontUpper2 >= 80 || angleLeftFrontUpper2 <= -60) {
+        speedLeftFrontUpper2 *= -1;
     }
 
-    oscillationAngleLeftUpperJoint += oscillationSpeedLeftUpperJoint;
-    if (oscillationAngleLeftUpperJoint >= 100) {
-        oscillationSpeedLeftUpperJoint = 0;
-        oscillationAngleLeftUpperJoint = 100;
+    angleNeck2 += speedNeck2;
+    if (angleNeck2 >= 10 || angleNeck2 <= -30) {
+        speedNeck2 *= -1;
     }
 
-    oscillationAngleLeftLowerJoint += oscillationSpeedLeftLowerJoint;
-    if (oscillationAngleLeftLowerJoint >= 100) {
-        oscillationSpeedLeftLowerJoint = 0;
-        oscillationAngleLeftLowerJoint = 100;
+    angleRightFrontUpper2 += speedRightFrontUpper2;
+    if (angleRightFrontUpper2 >= 100 || angleRightFrontUpper2 <= -40) {
+        speedRightFrontUpper2 *= -1;
     }
+
+    angleRightFrontLower2 += speedRightFrontLower2;
+    if (angleRightFrontLower2 >= 1 || angleRightFrontLower2 <= -60) {
+        speedRightFrontLower2 *= -1;
+    }
+
+    angleRightBackUpper2 += speedRightBackUpper2;
+    if (angleRightBackUpper2 >= 40 || angleRightBackUpper2 <= -100) {
+        speedRightBackUpper2 *= -1;
+    }
+
+    angleRightBackLower2 += speedRightBackLower2;
+    if (angleRightBackLower2 >= 60 || angleRightBackLower2 <= -1) {
+        speedRightBackLower2 *= -1;
+    }
+
+    angleLeftBackUpper2 += speedLeftBackUpper2;
+    if (angleLeftBackUpper2 >= 60 || angleLeftBackUpper2 <= -80) {
+        speedLeftBackUpper2 *= -1;
+    }
+
+    angleLeftBackLower2 += speedLeftBackLower2;
+    if (angleLeftBackLower2 >= 60 || angleLeftBackLower2 <= -1) {
+        speedLeftBackLower2 *= -1;
+    }
+
+    angleTail2 += speedTail2;
+    if (angleTail2 >= 20 || angleTail2 <= -1) {
+        speedTail2 *= -1;
+    }
+
+    // --------------------------------------------------------------- //
+    // for horse 3
+3
+    angleLeftFrontLower3 += speedLeftFrontLower3;
+    if (angleLeftFrontLower3 >= 1 || angleLeftFrontLower3 <= -60) {
+        speedLeftFrontLower3 *= -1;
+    }
+
+    angleLeftFrontUpper3 += speedLeftFrontUpper3;
+    if (angleLeftFrontUpper3 >= 80 || angleLeftFrontUpper3 <= -60) {
+        speedLeftFrontUpper3 *= -1;
+    }
+
+    angleNeck3 += speedNeck3;
+    if (angleNeck3 >= 10 || angleNeck3 <= -30) {
+        speedNeck3 *= -1;
+    }
+
+    angleRightFrontUpper3 += speedRightFrontUpper3;
+    if (angleRightFrontUpper3 >= 100 || angleRightFrontUpper3 <= -40) {
+        speedRightFrontUpper3 *= -1;
+    }
+
+    angleRightFrontLower3 += speedRightFrontLower3;
+    if (angleRightFrontLower3 >= 1 || angleRightFrontLower3 <= -60) {
+        speedRightFrontLower3 *= -1;
+    }
+
+    angleRightBackUpper3 += speedRightBackUpper3;
+    if (angleRightBackUpper3 >= 40 || angleRightBackUpper3 <= -100) {
+        speedRightBackUpper3 *= -1;
+    }
+
+    angleRightBackLower3 += speedRightBackLower3;
+    if (angleRightBackLower3 >= 60 || angleRightBackLower3 <= -1) {
+        speedRightBackLower3 *= -1;
+    }
+
+    angleLeftBackUpper3 += speedLeftBackUpper3;
+    if (angleLeftBackUpper3 >= 60 || angleLeftBackUpper3 <= -80) {
+        speedLeftBackUpper3 *= -1;
+    }
+
+    angleLeftBackLower3 += speedLeftBackLower3;
+    if (angleLeftBackLower3 >= 60 || angleLeftBackLower3 <= -1) {
+        speedLeftBackLower3 *= -1;
+    }
+
+    angleTail3 += speedTail3;
+    if (angleTail3 >= 20 || angleTail3 <= -1) {
+        speedTail3 *= -1;
+    }
+
+    // --------------------------------------------------------------- //
+    // for horse 4
+
+    angleLeftFrontLower4 += speedLeftFrontLower4;
+    if (angleLeftFrontLower4 >= 1 || angleLeftFrontLower4 <= -60) {
+        speedLeftFrontLower4 *= -1;
+    }
+
+    angleLeftFrontUpper4 += speedLeftFrontUpper4;
+    if (angleLeftFrontUpper4 >= 80 || angleLeftFrontUpper4 <= -60) {
+        speedLeftFrontUpper4 *= -1;
+    }
+
+    angleNeck4 += speedNeck4;
+    if (angleNeck4 >= 10 || angleNeck4 <= -30) {
+        speedNeck4 *= -1;
+    }
+
+    angleRightFrontUpper4 += speedRightFrontUpper4;
+    if (angleRightFrontUpper4 >= 100 || angleRightFrontUpper4 <= -40) {
+        speedRightFrontUpper4 *= -1;
+    }
+
+    angleRightFrontLower4 += speedRightFrontLower4;
+    if (angleRightFrontLower4 >= 1 || angleRightFrontLower4 <= -60) {
+        speedRightFrontLower4 *= -1;
+    }
+
+    angleRightBackUpper4 += speedRightBackUpper4;
+    if (angleRightBackUpper4 >= 40 || angleRightBackUpper4 <= -100) {
+        speedRightBackUpper4 *= -1;
+    }
+
+    angleRightBackLower4 += speedRightBackLower4;
+    if (angleRightBackLower4 >= 60 || angleRightBackLower4 <= -1) {
+        speedRightBackLower4 *= -1;
+    }
+
+    angleLeftBackUpper4 += speedLeftBackUpper4;
+    if (angleLeftBackUpper4 >= 60 || angleLeftBackUpper4 <= -80) {
+        speedLeftBackUpper4 *= -1;
+    }
+
+    angleLeftBackLower4 += speedLeftBackLower4;
+    if (angleLeftBackLower4 >= 60 || angleLeftBackLower4 <= -1) {
+        speedLeftBackLower4 *= -1;
+    }
+
+    angleTail4 += speedTail4;
+    if (angleTail4 >= 20 || angleTail4 <= -1) {
+        speedTail4 *= -1;
+    }
+
+    // --------------------------------------------------------------- //
+
 
     // For horse 1
-    theta[horse1leftFrontLowerLegId] = oscillationAngle;
-    theta[horse1leftFrontUpperLegId] = oscillationAngle2;
-    theta[horse1neckId] = oscillationAngleNeck;
-    theta[horse1rightFrontUpperLegId] = oscillationAngleRightFrontUpper;
-    theta[horse1rightFrontLowerLegId] = oscillationAngleRightFrontLower;
-    theta[horse1rightBackUpperLegId] = oscillationAngleRightBackUpper;
-    theta[horse1rightBackLowerLegId] = oscillationAngleRightBackLower;
-    theta[horse1leftBackUpperLegId] = oscillationAngleLeftBackUpper;
-    theta[horse1leftBackLowerLegId] = oscillationAngleLeftBackLower;
-    theta[horse1tailId] = oscillationAngleTail;
+    theta[horse1leftFrontLowerLegId] = angleLeftFrontLower;
+    theta[horse1leftFrontUpperLegId] = angleLeftFrontUpper;
+    theta[horse1neckId] = angleNeck;
+    theta[horse1rightFrontUpperLegId] = angleRightFrontUpper;
+    theta[horse1rightFrontLowerLegId] = angleRightFrontLower;
+    theta[horse1rightBackUpperLegId] = angleRightBackUpper;
+    theta[horse1rightBackLowerLegId] = angleRightBackLower;
+    theta[horse1leftBackUpperLegId] = angleLeftBackUpper;
+    theta[horse1leftBackLowerLegId] = angleLeftBackLower;
+    theta[horse1tailId] = angleTail;
 
     // For horse 2
-    theta[horse2leftFrontLowerLegId] = oscillationAngle;
-    theta[horse2leftFrontUpperLegId] = oscillationAngle2;
-    theta[horse2neckId] = oscillationAngleNeck;
-    theta[horse2rightFrontUpperLegId] = oscillationAngleRightFrontUpper;
-    theta[horse2rightFrontLowerLegId] = oscillationAngleRightFrontLower;
-    theta[horse2rightBackUpperLegId] = oscillationAngleRightBackUpper;
-    theta[horse2rightBackLowerLegId] = oscillationAngleRightBackLower;
-    theta[horse2leftBackUpperLegId] = oscillationAngleLeftBackUpper;
-    theta[horse2leftBackLowerLegId] = oscillationAngleLeftBackLower;
-    theta[horse2tailId] = oscillationAngleTail;
+    theta[horse2leftFrontLowerLegId] = angleLeftFrontLower2;
+    theta[horse2leftFrontUpperLegId] = angleLeftFrontUpper2;
+    theta[horse2neckId] = angleNeck2;
+    theta[horse2rightFrontUpperLegId] = angleRightFrontUpper2;
+    theta[horse2rightFrontLowerLegId] = angleRightFrontLower2;
+    theta[horse2rightBackUpperLegId] = angleRightBackUpper2;
+    theta[horse2rightBackLowerLegId] = angleRightBackLower2;
+    theta[horse2leftBackUpperLegId] = angleLeftBackUpper2;
+    theta[horse2leftBackLowerLegId] = angleLeftBackLower2;
+    theta[horse2tailId] = angleTail2;
 
     // For horse 3
-    theta[horse3leftFrontLowerLegId] = oscillationAngle;
-    theta[horse3leftFrontUpperLegId] = oscillationAngle2;
-    theta[horse3neckId] = oscillationAngleNeck;
-    theta[horse3rightFrontUpperLegId] = oscillationAngleRightFrontUpper;
-    theta[horse3rightFrontLowerLegId] = oscillationAngleRightFrontLower;
-    theta[horse3rightBackUpperLegId] = oscillationAngleRightBackUpper;
-    theta[horse3rightBackLowerLegId] = oscillationAngleRightBackLower;
-    theta[horse3leftBackUpperLegId] = oscillationAngleLeftBackUpper;
-    theta[horse3leftBackLowerLegId] = oscillationAngleLeftBackLower;
-    theta[horse3tailId] = oscillationAngleTail;
+    theta[horse3leftFrontLowerLegId] = angleLeftFrontLower3;
+    theta[horse3leftFrontUpperLegId] = angleLeftFrontUpper3;
+    theta[horse3neckId] = angleNeck3;
+    theta[horse3rightFrontUpperLegId] = angleRightFrontUpper3;
+    theta[horse3rightFrontLowerLegId] = angleRightFrontLower3;
+    theta[horse3rightBackUpperLegId] = angleRightBackUpper3;
+    theta[horse3rightBackLowerLegId] = angleRightBackLower3;
+    theta[horse3leftBackUpperLegId] = angleLeftBackUpper3;
+    theta[horse3leftBackLowerLegId] = angleLeftBackLower3;
+    theta[horse3tailId] = angleTail3;
 
     // For horse 4
-    theta[horse4leftFrontLowerLegId] = oscillationAngle;
-    theta[horse4leftFrontUpperLegId] = oscillationAngle2;
-    theta[horse4neckId] = oscillationAngleNeck;
-    theta[horse4rightFrontUpperLegId] = oscillationAngleRightFrontUpper;
-    theta[horse4rightFrontLowerLegId] = oscillationAngleRightFrontLower;
-    theta[horse4rightBackUpperLegId] = oscillationAngleRightBackUpper;
-    theta[horse4rightBackLowerLegId] = oscillationAngleRightBackLower;
-    theta[horse4leftBackUpperLegId] = oscillationAngleLeftBackUpper;
-    theta[horse4leftBackLowerLegId] = oscillationAngleLeftBackLower;
-    theta[horse4tailId] = oscillationAngleTail;
+    theta[horse4leftFrontLowerLegId] = angleLeftFrontLower4;
+    theta[horse4leftFrontUpperLegId] = angleLeftFrontUpper4;
+    theta[horse4neckId] = angleNeck4;
+    theta[horse4rightFrontUpperLegId] = angleRightFrontUpper4;
+    theta[horse4rightFrontLowerLegId] = angleRightFrontLower4;
+    theta[horse4rightBackUpperLegId] = angleRightBackUpper4;
+    theta[horse4rightBackLowerLegId] = angleRightBackLower4;
+    theta[horse4leftBackUpperLegId] = angleLeftBackUpper4;
+    theta[horse4leftBackLowerLegId] = angleLeftBackLower4;
+    theta[horse4tailId] = angleTail4;
+
+
+
+
+    angleRightUpperJoint += speedRightUpperJoint;
+    if (angleRightUpperJoint >= 1) {
+        speedRightUpperJoint *= -1;
+    } else if (angleRightUpperJoint <= -100) {
+        angleRightUpperJoint = -100;
+        speedRightUpperJoint = 0;
+    }
+
+    angleRightLowerJoint += speedRightLowerJoint;
+    if (angleRightLowerJoint >= 1) {
+        speedRightLowerJoint *= -1;
+    } else if (angleRightLowerJoint <= -100) {
+        angleRightLowerJoint = -100;
+        speedRightLowerJoint = 0;
+    }
+
+    angleLeftUpperJoint += speedLeftUpperJoint;
+    if (angleLeftUpperJoint >= 100) {
+        speedLeftUpperJoint = 0;
+        angleLeftUpperJoint = 100;
+    }
+
+    angleLeftLowerJoint += speedLeftLowerJoint;
+    if (angleLeftLowerJoint >= 100) {
+        speedLeftLowerJoint = 0;
+        angleLeftLowerJoint = 100;
+    }
 
     // For gate 1
-    theta[gate1rightUpperJointId] = oscillationAngleRightUpperJoint;
-    theta[gate1rightLowerJointId] = oscillationAngleRightLowerJoint;
-    theta[gate1leftUpperJointId] = oscillationAngleLeftUpperJoint;
-    theta[gate1leftLowerJointId] = oscillationAngleLeftLowerJoint;
+    theta[gate1rightUpperJointId] = angleRightUpperJoint;
+    theta[gate1rightLowerJointId] = angleRightLowerJoint;
+    theta[gate1leftUpperJointId] = angleLeftUpperJoint;
+    theta[gate1leftLowerJointId] = angleLeftLowerJoint;
 
     // For gate 2
-    theta[gate2rightUpperJointId] = oscillationAngleRightUpperJoint;
-    theta[gate2rightLowerJointId] = oscillationAngleRightLowerJoint;
-    theta[gate2leftUpperJointId] = oscillationAngleLeftUpperJoint;
-    theta[gate2leftLowerJointId] = oscillationAngleLeftLowerJoint;
+    theta[gate2rightUpperJointId] = angleRightUpperJoint;
+    theta[gate2rightLowerJointId] = angleRightLowerJoint;
+    theta[gate2leftUpperJointId] = angleLeftUpperJoint;
+    theta[gate2leftLowerJointId] = angleLeftLowerJoint;
 
     // For gate 3
-    theta[gate3rightUpperJointId] = oscillationAngleRightUpperJoint;
-    theta[gate3rightLowerJointId] = oscillationAngleRightLowerJoint;
-    theta[gate3leftUpperJointId] = oscillationAngleLeftUpperJoint;
-    theta[gate3leftLowerJointId] = oscillationAngleLeftLowerJoint;
+    theta[gate3rightUpperJointId] = angleRightUpperJoint;
+    theta[gate3rightLowerJointId] = angleRightLowerJoint;
+    theta[gate3leftUpperJointId] = angleLeftUpperJoint;
+    theta[gate3leftLowerJointId] = angleLeftLowerJoint;
 
     // For gate 4
-    theta[gate4rightUpperJointId] = oscillationAngleRightUpperJoint;
-    theta[gate4rightLowerJointId] = oscillationAngleRightLowerJoint;
-    theta[gate4leftUpperJointId] = oscillationAngleLeftUpperJoint;
-    theta[gate4leftLowerJointId] = oscillationAngleLeftLowerJoint;
+    theta[gate4rightUpperJointId] = angleRightUpperJoint;
+    theta[gate4rightLowerJointId] = angleRightLowerJoint;
+    theta[gate4leftUpperJointId] = angleLeftUpperJoint;
+    theta[gate4leftLowerJointId] = angleLeftLowerJoint;
 
 
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -2108,12 +2484,12 @@ var render = function () {
 
     // horse 모델 렌더링
     // modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0,0));
-    modelViewMatrix = lookAt(vec3(20.0, 30.0, 51.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
+    modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0.0));
     var translationMatrix = translate(horseModelPosition);
     traverseHorse(horse1torsoId, translationMatrix);
-    traverseHorse(horse2torsoId, translationMatrix);
-    traverseHorse(horse3torsoId, translationMatrix);
-    traverseHorse(horse4torsoId, translationMatrix);
+    traverseHorse2(horse2torsoId, translationMatrix);
+    traverseHorse3(horse3torsoId, translationMatrix);
+    traverseHorse4(horse4torsoId, translationMatrix);
 
     // gate 모델 렌더링
     traverseGate(gate1rightPillarId);
@@ -2148,3 +2524,4 @@ function updateCameraOffset() {
     document.getElementById("cameraYValue").textContent = cameraY;
     document.getElementById("cameraZValue").textContent = cameraZ;
 }
+
