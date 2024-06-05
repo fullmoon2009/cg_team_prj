@@ -2045,7 +2045,7 @@ window.onload = function init() {
     gl.depthFunc(gl.LEQUAL);
 
     gl.viewport( 0, 0, canvas.width, canvas.height );
-    gl.clearColor( 1.0, 1.0, 1.0, 1.0 );
+    gl.clearColor( 0, 0, 0, 0 );
 
     program = initShaders( gl, "vertex-shader", "fragment-shader");
 
@@ -2054,7 +2054,7 @@ window.onload = function init() {
     instanceMatrix = mat4();
 
     modelViewMatrix = lookAt(vec3(0.0, 0.0, 50.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
-    projectionMatrix = perspective(60, 1, 0.1, 100);
+    projectionMatrix = perspective(60, 1, 0.0001, 10000);
 
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
@@ -2092,10 +2092,12 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+92);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+98);
 
+
+    document.getElementById("cameraLookButton").addEventListener("click", setCameraLook);
     document.getElementById("cameraX").oninput = updateCameraOffset;
     document.getElementById("cameraY").oninput = updateCameraOffset;
     document.getElementById("cameraZ").oninput = updateCameraOffset;
-
+    
     render();
 }
 
@@ -2109,10 +2111,10 @@ var render = function () {
 
         gl.clear(gl.COLOR_BUFFER_BIT);
 
-        traverseHorse(horse1torsoId);
-        traverseHorse2(horse2torsoId);
-        traverseHorse3(horse3torsoId);
-        traverseHorse4(horse4torsoId);
+        //traverseHorse(horse1torsoId);
+        //traverseHorse2(horse2torsoId);
+        //traverseHorse3(horse3torsoId);
+        //traverseHorse4(horse4torsoId);
 
         traverseGate(gate1rightPillarId);
         traverseGate(gate1leftPillarId);
@@ -2472,9 +2474,21 @@ var render = function () {
 
 
     gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+ 
 
-    var eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
-    var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
+    var eye, at;
+
+    if(cameraPos == true) {
+        eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
+        at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
+    
+    } else {
+
+        eye = vec3(400, 40, 100);
+        at = vec3(400, 0, 0);
+    }
+
 
     // horse 모델 렌더링
     // modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0,0));
@@ -2498,7 +2512,7 @@ var render = function () {
     traverseGate(gate4rightPillarId);
     traverseGate(gate4leftPillarId);
 
-
+    //console.log(horseModelPosition[0]);
     requestAnimFrame(render);
 }
 
@@ -2514,3 +2528,13 @@ function updateCameraOffset() {
     document.getElementById("cameraZValue").textContent = cameraZ;
 }
 
+var backTex; 
+var drawScene;
+
+function setCameraLook() {
+    console.log("function called");
+    cameraPos = !cameraPos;
+    console.log(cameraPos);
+}
+
+var cameraPos = true;

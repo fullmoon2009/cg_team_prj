@@ -26,11 +26,34 @@
     <script type="text/javascript" src="../Common/initShaders.js"></script>
     <script type="text/javascript" src="../Common/MV.js"></script>
     <script type="text/javascript" src="team_project.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+        }
+        #canvas-container {
+            position: relative;
+            width: 1024px; /* 캔버스의 폭과 높이에 맞게 설정 */
+            height: 1024px;
+            background-image: url('fuck.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        #gl-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: transparent; /* 캔버스 배경을 투명하게 설정 */
+        }
+    </style>
 </head>
 <body>
-<canvas id="gl-canvas" width="1024" height="1024">
-    Oops ... your browser doesn't support the HTML5 canvas element
-</canvas>
+<div id="canvas-container">
+    
+    <canvas id="gl-canvas" width="1024" height="1024">
+        Oops ... your browser doesn't support the HTML5 canvas element
+    </canvas>
+</div>
 <div class="slider-container">
     <label for="cameraX">Camera X:</label>
     <input type="range" id="cameraX" min="0" max="50" value="20" step="0.1">
@@ -43,6 +66,9 @@
     <label for="cameraZ">Camera Z:</label>
     <input type="range" id="cameraZ" min="0" max="50" value="20" step="0.1">
     <span id="cameraZValue">20.0</span>
+</div>
+<div class="button-container">
+    <button id="cameraLookButton">Set Camera Look(1000, 0, 0)</button>
 </div>
 </body>
 </html>
