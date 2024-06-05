@@ -1018,7 +1018,7 @@ function initNodes(Id) {
 }
 
 
-var modelSpeed = 0.01; // 모든 이동 속도
+var modelSpeed = 0.01; // 모든 구성 요소의 이동 속도
 
 function updatePosition() {
     for (var i = 0; i < numHorseNodes; i++) {
