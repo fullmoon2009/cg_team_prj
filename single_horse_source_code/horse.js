@@ -109,7 +109,7 @@ var oscillationAngleRightFrontLower = 0; // 왕복 각도
 var oscillationSpeedRightFrontLower = 1;
 
 var oscillationAngleRightBackUpper = 0;
-var oscillationSpeedRightBackUpper = 7; 
+var oscillationSpeedRightBackUpper = 7;
 
 var oscillationAngleRightBackLower = 0;
 var oscillationSpeedRightBackLower = 1; 
@@ -124,6 +124,10 @@ var oscillationAngleTail = 0;
 var oscillationSpeedTail = 1;
 
 var fixed = -0.01;
+
+var activeBtn1 = true;
+var activeBtn2 = false;
+var activeBtn3 = false;
 
 function scale4(a, b, c) {
     var result = mat4();
@@ -622,9 +626,46 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
-    document.getElementById("cameraX").oninput = updateCameraOffset;
-    document.getElementById("cameraY").oninput = updateCameraOffset;
-    document.getElementById("cameraZ").oninput = updateCameraOffset;
+    document.getElementById("leftFrontUpper").onchange = function() {
+        oscillationAngle2 = parseInt(this.value);
+    }
+
+    document.getElementById("leftFrontLower").onchange = function () {
+        oscillationAngle = parseInt(this.value);
+    };
+
+    document.getElementById("neck").onchange = function () {
+        oscillationAngleNeck = parseInt(this.value);
+    };
+
+    document.getElementById("rightFrontUpper").onchange = function () {
+        oscillationAngleRightFrontUpper = parseInt(this.value);
+    };
+
+    document.getElementById("rightFrontLower").onchange = function () {
+        oscillationAngleRightFrontLower = parseInt(this.value);
+    };
+
+    document.getElementById("leftBackUpper").onchange = function () {
+        oscillationAngleLeftBackUpper = parseInt(this.value);
+    };
+
+    document.getElementById("leftBackLower").onchange = function () {
+        oscillationAngleLeftBackLower = parseInt(this.value);
+    };
+
+    document.getElementById("rightBackUpper").onchange = function () {
+        oscillationAngleRightBackUpper = parseInt(this.value);
+    };
+
+    document.getElementById("rightBackLower").onchange = function () {
+        oscillationAngleRightBackLower = parseInt(this.value);
+    };
+
+    document.getElementById("tail").onchange = function () {
+        oscillationAngleTail = parseInt(this.value);
+    };
+
 
     render();
 }
@@ -637,56 +678,6 @@ var render = function () {
 
     horseModelPosition[0] += horseSpeed;
     angle += 1;
-
-    oscillationAngle += oscillationSpeed;
-    if (oscillationAngle >= 1 || oscillationAngle <= -60) {
-        oscillationSpeed *= -1;
-    }
-
-    oscillationAngle2 += oscillationSpeed2;
-    if (oscillationAngle2 >= 80 || oscillationAngle2 <= -60) {
-        oscillationSpeed2 *= -1;
-    }
-
-    oscillationAngleNeck += oscillationSpeedNeck;
-    if (oscillationAngleNeck >= 10 || oscillationAngleNeck <= -30) {
-        oscillationSpeedNeck *= -1;
-    }
-
-    oscillationAngleRightFrontUpper += oscillationSpeedRightFrontUpper;
-    if (oscillationAngleRightFrontUpper >= 100 || oscillationAngleRightFrontUpper <= -40) {
-        oscillationSpeedRightFrontUpper *= -1;
-    }
-
-    oscillationAngleRightFrontLower += oscillationSpeedRightFrontLower;
-    if (oscillationAngleRightFrontLower >= 1 || oscillationAngleRightFrontLower <= -60) {
-        oscillationSpeedRightFrontLower *= -1;
-    }
-
-    oscillationAngleRightBackUpper += oscillationSpeedRightBackUpper;
-    if (oscillationAngleRightBackUpper >= 40 || oscillationAngleRightBackUpper <= -100) {
-        oscillationSpeedRightBackUpper *= -1;
-    }
-
-    oscillationAngleRightBackLower += oscillationSpeedRightBackLower;
-    if (oscillationAngleRightBackLower >= 60 || oscillationAngleRightBackLower <= -1) {
-        oscillationSpeedRightBackLower *= -1;
-    }
-
-    oscillationAngleLeftBackUpper += oscillationSpeedLeftBackUpper;
-    if (oscillationAngleLeftBackUpper >= 60 || oscillationAngleLeftBackUpper <= -80) {
-        oscillationSpeedLeftBackUpper *= -1;
-    }
-
-    oscillationAngleLeftBackLower += oscillationSpeedLeftBackLower;
-    if (oscillationAngleLeftBackLower >= 60 || oscillationAngleLeftBackLower <= -1) {
-        oscillationSpeedLeftBackLower *= -1;
-    }
-
-    oscillationAngleTail += oscillationSpeedTail;
-    if (oscillationAngleTail >= 20 || oscillationAngleTail <= -1) {
-        oscillationSpeedTail *= -1;
-    }
 
     theta[leftFrontLowerLegId] = oscillationAngle;
     theta[leftFrontUpperLegId] = oscillationAngle2;
@@ -702,7 +693,6 @@ var render = function () {
     gl.clear(gl.COLOR_BUFFER_BIT);
 
     var eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
-
     var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
 
     // 말 모델 렌더링
@@ -711,16 +701,4 @@ var render = function () {
     traverseHorse(torsoId, translationMatrix);
 
     requestAnimFrame(render);
-}
-
-function updateCameraOffset() {
-    var cameraX = document.getElementById("cameraX").value;
-    var cameraY = document.getElementById("cameraY").value;
-    var cameraZ = document.getElementById("cameraZ").value;
-
-    cameraOffset = vec3(parseFloat(cameraX), parseFloat(cameraY), parseFloat(cameraZ));
-
-    document.getElementById("cameraXValue").textContent = cameraX;
-    document.getElementById("cameraYValue").textContent = cameraY;
-    document.getElementById("cameraZValue").textContent = cameraZ;
 }
