@@ -305,44 +305,6 @@ function initNodes(Id) {
 
 var modelSpeed = 0.01; // 모든 구성 요소의 이동 속도
 
-function updatePosition() {
-    for (var i = 0; i < numHorseNodes; i++) {
-        figure[i].transform = mult(translate(modelSpeed, 0, 0), figure[i].transform);
-    }
-}
-
-var horseModelPosition = vec3(0.0, 0.0, 0.0);
-
-function traverseHorse(Id, translationMatrix) {
-    if (Id == null) return;
-
-    stack.push(modelViewMatrix);
-
-    if (Id === torsoId) {
-        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]));
-    }
-
-    modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
-
-    if (Id === leftFrontUpperLegId ||
-        Id === leftFrontLowerLegId ||
-        Id === neckId ||
-        Id === rightFrontUpperLegId ||
-        Id === rightFrontLowerLegId ||
-        Id === rightBackUpperLegId ||
-        Id === rightBackLowerLegId ||
-        Id === leftBackUpperLegId ||
-        Id === leftBackLowerLegId ||
-        Id === tailId) {
-        modelViewMatrix = mult(modelViewMatrix, rotate(theta[Id], 0, 0, 1));
-    }
-
-    figure[Id].render();
-    if (figure[Id].child != null) traverseHorse(figure[Id].child, translationMatrix);
-    modelViewMatrix = stack.pop();
-    if (figure[Id].sibling != null) traverseHorse(figure[Id].sibling, translationMatrix);
-}
-
 function traverseGate(Id) {
     if (Id == null) return;
     stack.push(modelViewMatrix);
@@ -697,7 +659,7 @@ var render = function () {
     theta[leftUpperJointId] = oscillationAngleLeftUpperJoint;
     theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
 
-    angle += 0.1;
+    angle += 0.5;
     modelViewMatrix = mult(rotateY(angle, 0, 1, 0), modelViewMatrix);
     modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix");
 
