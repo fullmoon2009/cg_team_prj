@@ -90,9 +90,8 @@ var figure = [];
 
 for( var i=0; i<numHorseNodes+numRightGateNodes+numLeftGateNodes; i++) figure[i] = createNode(null, null, null, null);
 
-var vBuffer;
-
 var pointsArray = [];
+var normalsArray = [];
 
 var oscillationAngleRightUpperJoint = 0;
 var oscillationSpeedRightUpperJoint = 6;
@@ -107,6 +106,20 @@ var oscillationAngleLeftLowerJoint = 0;
 var oscillationSpeedLeftLowerJoint = 6;
 
 var fixed = -0.01;
+
+var lightPosition = vec4(-10, 10, 1500, 0);
+
+var lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
+var lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
+var lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
+
+var materialAmbient = vec4(0.5, 0.5, 0.5, 1.0); // applied the value of rgb about gray
+var materialDiffuse = vec4(0.6, 0.6, 0.6, 1.0);
+var materialSpecular = vec4(0.7, 0.7, 0.7, 1.0);
+
+var materialShininess = 100.0;
+
+var ambientProduct, diffuseProduct, specularProduct;
 
 function scale4(a, b, c) {
     var result = mat4();
@@ -449,21 +462,24 @@ function rightEar() {
 }
 
 function leftEar() {
-    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0) );
+    instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * upperLegHeight - 0.3, 0.0));
     instanceMatrix = mult(instanceMatrix, scale4(earWidth, earHeight, earWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightPillar() {
-    instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 2.5) );
+    ambientProduct = mult(lightAmbient, materialAmbient);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
+    instanceMatrix = mult(modelViewMatrix, translate(6.0 + fixed, PillarHeight * -0.5 + 3.65, 2.5));
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
 }
 
 function rightUpperJoint() {
-    instanceMatrix = mult(modelViewMatrix, translate(jointWidth - 0.5, jointHeight + 0.2, jointWidth - 0.8) );
+    instanceMatrix = mult(modelViewMatrix, translate(jointWidth - 0.5, jointHeight + 0.2, jointWidth - 0.8));
     instanceMatrix = mult(instanceMatrix, scale4(jointWidth, jointHeight, jointWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
     for(var i=0; i<6; i++) gl.drawArrays( gl.TRIANGLE_FAN, i*4, 4);
@@ -498,6 +514,9 @@ function rightDoorComponent3() {
 }
 
 function leftPillar() {
+    ambientProduct = mult(lightAmbient, materialAmbient);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(6.0, PillarHeight * -0.5 + 3.65, -2.5) );
     instanceMatrix = mult(instanceMatrix, scale4(PillarWidth, PillarHeight * 2, PillarWidth) );
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -541,10 +560,22 @@ function leftDoorComponent3() {
 
 
 function quad(a, b, c, d) {
+    var normal = vec3(cross(subtract(basic_vertices[b], basic_vertices[a]), subtract(basic_vertices[c], basic_vertices[b])));
+    normal = normalize(normal);
+
     pointsArray.push(basic_vertices[a]);
+    normalsArray.push(normal);
+
     pointsArray.push(basic_vertices[b]);
+    normalsArray.push(normal);
+    normalsArray.push(normal);
+
     pointsArray.push(basic_vertices[c]);
+    normalsArray.push(normal);
+
     pointsArray.push(basic_vertices[d]);
+    normalsArray.push(normal);
+    normalsArray.push(normal);
 }
 
 
@@ -591,14 +622,34 @@ window.onload = function init() {
 
     cube();
 
-    vBuffer = gl.createBuffer();
+    var nBuffer = gl.createBuffer();
+    gl.bindBuffer( gl.ARRAY_BUFFER, nBuffer );
+    gl.bufferData( gl.ARRAY_BUFFER, flatten(normalsArray), gl.STATIC_DRAW );
 
+    var vNormal = gl.getAttribLocation( program, "vNormal" );
+    gl.vertexAttribPointer( vNormal, 3, gl.FLOAT, false, 0, 0 );
+    gl.enableVertexAttribArray( vNormal );
+
+    var vBuffer = gl.createBuffer();
     gl.bindBuffer( gl.ARRAY_BUFFER, vBuffer );
-    gl.bufferData(gl.ARRAY_BUFFER, flatten(pointsArray), gl.STATIC_DRAW);
+    gl.bufferData( gl.ARRAY_BUFFER, flatten(pointsArray), gl.STATIC_DRAW );
 
     var vPosition = gl.getAttribLocation( program, "vPosition" );
     gl.vertexAttribPointer( vPosition, 4, gl.FLOAT, false, 0, 0 );
     gl.enableVertexAttribArray( vPosition );
+
+    lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
+    lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
+    lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
+
+    diffuseProduct = mult(lightDiffuse, materialDiffuse);
+    specularProduct = mult(lightSpecular, materialSpecular);
+
+    gl.uniform4fv(gl.getUniformLocation(program, "diffuseProduct"), flatten(diffuseProduct) );
+    gl.uniform4fv(gl.getUniformLocation(program, "specularProduct"), flatten(specularProduct) );
+    gl.uniform4fv(gl.getUniformLocation(program, "lightPosition"), flatten(lightPosition) );
+
+    gl.uniform1f(gl.getUniformLocation(program, "materialShininess"), materialShininess);
 
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
@@ -646,7 +697,7 @@ var render = function () {
     theta[leftUpperJointId] = oscillationAngleLeftUpperJoint;
     theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
 
-    angle += 1;
+    angle += 0.1;
     modelViewMatrix = mult(rotateY(angle, 0, 1, 0), modelViewMatrix);
     modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix");
 

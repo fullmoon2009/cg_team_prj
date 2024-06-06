@@ -90,9 +90,8 @@ var figure = [];
 
 for( var i=0; i<numHorseNodes+numRightGateNodes+numLeftGateNodes; i++) figure[i] = createNode(null, null, null, null);
 
-var vBuffer;
-
 var pointsArray = [];
+var normalsArray = [];
 
 var oscillationAngle = 0; // 왕복 각도
 var oscillationAngle2 = 0;
@@ -105,6 +104,20 @@ var oscillationAngleLeftBackUpper = 20;
 var oscillationAngleLeftBackLower = 0;
 var oscillationAngleTail = 0;
 var fixed = -0.01;
+
+var lightPosition = vec4(-10, 10, 1500, 0);
+
+var lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
+var lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
+var lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
+
+var materialAmbient = vec4(0.29, 0.09, 0.0, 1.0); // applied the value of rgb about brown
+var materialDiffuse = vec4(0.6, 0.6, 0.6, 1.0);
+var materialSpecular = vec4(0.7, 0.7, 0.7, 1.0);
+
+var materialShininess = 100.0;
+
+var ambientProduct, diffuseProduct, specularProduct;
 
 function scale4(a, b, c) {
     var result = mat4();
@@ -355,6 +368,9 @@ function traverseGate(Id) {
 }
 
 function torso() {
+    ambientProduct = mult(lightAmbient, materialAmbient);
+    gl.uniform4fv(gl.getUniformLocation(program, "ambientProduct"), flatten(ambientProduct));
+
     instanceMatrix = mult(modelViewMatrix, translate(0.0, 0.5 * torsoHeight, 0.0) );
     instanceMatrix = mult(instanceMatrix, scale4(torsoWidth*2, torsoHeight*0.8, torsoWidth));
     gl.uniformMatrix4fv(modelViewMatrixLoc, false, flatten(instanceMatrix));
@@ -538,10 +554,22 @@ function leftDoorComponent3() {
 
 
 function quad(a, b, c, d) {
+    var normal = vec3(cross(subtract(basic_vertices[b], basic_vertices[a]), subtract(basic_vertices[c], basic_vertices[b])));
+    normal = normalize(normal);
+
     pointsArray.push(basic_vertices[a]);
+    normalsArray.push(normal);
+
     pointsArray.push(basic_vertices[b]);
+    normalsArray.push(normal);
+    normalsArray.push(normal);
+
     pointsArray.push(basic_vertices[c]);
+    normalsArray.push(normal);
+
     pointsArray.push(basic_vertices[d]);
+    normalsArray.push(normal);
+    normalsArray.push(normal);
 }
 
 
@@ -590,14 +618,34 @@ window.onload = function init() {
 
     cube();
 
-    vBuffer = gl.createBuffer();
+    var nBuffer = gl.createBuffer();
+    gl.bindBuffer( gl.ARRAY_BUFFER, nBuffer );
+    gl.bufferData( gl.ARRAY_BUFFER, flatten(normalsArray), gl.STATIC_DRAW );
 
+    var vNormal = gl.getAttribLocation( program, "vNormal" );
+    gl.vertexAttribPointer( vNormal, 3, gl.FLOAT, false, 0, 0 );
+    gl.enableVertexAttribArray( vNormal );
+
+    var vBuffer = gl.createBuffer();
     gl.bindBuffer( gl.ARRAY_BUFFER, vBuffer );
-    gl.bufferData(gl.ARRAY_BUFFER, flatten(pointsArray), gl.STATIC_DRAW);
+    gl.bufferData( gl.ARRAY_BUFFER, flatten(pointsArray), gl.STATIC_DRAW );
 
     var vPosition = gl.getAttribLocation( program, "vPosition" );
     gl.vertexAttribPointer( vPosition, 4, gl.FLOAT, false, 0, 0 );
     gl.enableVertexAttribArray( vPosition );
+
+    lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
+    lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
+    lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
+
+    diffuseProduct = mult(lightDiffuse, materialDiffuse);
+    specularProduct = mult(lightSpecular, materialSpecular);
+
+    gl.uniform4fv(gl.getUniformLocation(program, "diffuseProduct"), flatten(diffuseProduct) );
+    gl.uniform4fv(gl.getUniformLocation(program, "specularProduct"), flatten(specularProduct) );
+    gl.uniform4fv(gl.getUniformLocation(program, "lightPosition"), flatten(lightPosition) );
+
+    gl.uniform1f(gl.getUniformLocation(program, "materialShininess"), materialShininess);
 
     for(i=0; i<numHorseNodes; i++) initNodes(i);
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
