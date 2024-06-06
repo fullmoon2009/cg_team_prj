@@ -1,5 +1,3 @@
-"use strict";
-
 var canvas;
 var gl;
 var program;
@@ -2148,6 +2146,8 @@ window.onload = function init() {
 }
 
 var cameraOffset = vec3(30.6, 10.7, 51.2);
+var cameraPos = true;
+var cameraPoint = 0;
 
 var start = true;
 
@@ -2176,7 +2176,6 @@ var render = function () {
 
         return;
     }
-
 
     // for each horse's speed
     var minSpeed = 0.1;
@@ -2536,7 +2535,7 @@ var render = function () {
     traverseGate(gate4rightPillarId);
     traverseGate(gate4leftPillarId);
 
-    console.log(horsePosition[0]);
+    //console.log(horsePosition[0]);
 
     requestAnimFrame(render);
 }
@@ -2571,32 +2570,5 @@ function setCameraLook() {
     }
 }
 
-var cameraPos = true;
 
-var cameraPoint = 0;
 
-function setCamera() {
-    cameraPoint += 1;
-    if (cameraPoint > 3) cameraPoint = 0;
-    console.log("cameraPoint: " + cameraPoint);
-    switch(cameraPoint) {
-        case 0:
-            eye = vec3(horsePosition[0] + cameraOffset[0], horsePosition[1] + cameraOffset[1], horsePosition[2] + cameraOffset[2]);
-            at = vec3(horsePosition[0], horsePosition[1], horsePosition[2]);
-            break;
-        case 1:
-            eye = vec3(700, 0, 15);
-            at = vec3(1, 0, 0);
-            break;
-        case 2:
-            eye = vec3(1.1, 62.2, 68.2);
-            at = vec3(horsePosition[0], horsePosition[1], horsePosition[2]);
-            break;
-        case 3:
-            eye = vec3(200, 30, 60);
-            at = vec3(200, 0, 0);
-            break;
-    }
-    console.log("eye: " + eye);
-    console.log("at: " + at);
-}

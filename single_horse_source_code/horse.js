@@ -80,9 +80,10 @@ var numRightGateNodes = 6;
 var numLeftGateNodes = 6;
 var angle = 0;
 
-var theta = [0, -25, -5, 180, 0, 180, 0, 180, 0, 180, 0, -90, 0, 0,
+var theta = [0, -25, -5, 140, 0, 180, 0, 140, 0, 200, 0, -90, 0, 0,
     0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0];
+    
 
 var stack = [];
 
@@ -93,16 +94,36 @@ for( var i=0; i<numHorseNodes+numRightGateNodes+numLeftGateNodes; i++) figure[i]
 var pointsArray = [];
 var normalsArray = [];
 
-var oscillationAngle = 0; // 왕복 각도
-var oscillationAngle2 = 0;
-var oscillationAngleNeck = 1; // 왕복 각도
-var oscillationAngleRightFrontUpper = 20; // 왕복 각도
-var oscillationAngleRightFrontLower = 0; // 왕복 각도
-var oscillationAngleRightBackUpper = 0;
-var oscillationAngleRightBackLower = 0;
-var oscillationAngleLeftBackUpper = 20;
-var oscillationAngleLeftBackLower = 0;
-var oscillationAngleTail = 0;
+var angleLeftFrontLower = 0; 
+var speedLeftFrontLower = 0.1; 
+
+var angleLeftFrontUpper = 20;
+var speedLeftFrontUpper = 1.5;
+
+var angleNeck = 1; 
+var speedNeck = 0.2;
+
+var angleRightFrontUpper = 20; 
+var speedRightFrontUpper = 1.5;
+
+var angleRightFrontLower = 0; 
+var speedRightFrontLower = 1;
+
+var angleRightBackUpper = 0;
+var speedRightBackUpper = 1.5;
+
+var angleRightBackLower = 0;
+var speedRightBackLower = 1;
+
+var angleLeftBackUpper = 20;
+var speedLeftBackUpper = 1.5;
+
+var angleLeftBackLower = 0;
+var speedLeftBackLower = 1;
+
+var angleTail = 0;
+var speedTail = 0.2;
+
 var fixed = -0.01;
 
 var lightPosition = vec4(-10, 10, 1500, 0);
@@ -111,7 +132,7 @@ var lightAmbient = vec4(1.0, 1.0, 1.0, 1.0);
 var lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
 var lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
 
-var materialAmbient = vec4(0.29, 0.09, 0.0, 1.0); // applied the value of rgb about brown
+var materialAmbient = vec4(0.29, 0.09, 0.0, 1.0); 
 var materialDiffuse = vec4(0.6, 0.6, 0.6, 1.0);
 var materialSpecular = vec4(0.7, 0.7, 0.7, 1.0);
 
@@ -299,8 +320,6 @@ function initNodes(Id) {
     }
 }
 
-
-var modelSpeed = 0.01; // 모든 구성 요소의 이동 속도
 
 function updatePosition() {
     for (var i = 0; i < numHorseNodes; i++) {
@@ -651,74 +670,220 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
-    document.getElementById("leftFrontUpper").onchange = function() {
-        oscillationAngle2 = parseInt(this.value);
-    }
+    document.getElementById("leftFrontUpper").oninput = updateAngle;
+    document.getElementById("leftFrontLower").oninput = updateAngle;
+    document.getElementById("neck").oninput = updateAngle;
+    document.getElementById("rightFrontUpper").oninput = updateAngle;
+    document.getElementById("rightFrontLower").oninput = updateAngle;
+    document.getElementById("leftBackUpper").oninput = updateAngle;
+    document.getElementById("leftBackLower").oninput = updateAngle;
+    document.getElementById("rightBackUpper").oninput = updateAngle;
+    document.getElementById("rightBackLower").oninput = updateAngle;
+    document.getElementById("tail").oninput = updateAngle;
 
-    document.getElementById("leftFrontLower").onchange = function () {
-        oscillationAngle = parseInt(this.value);
+    document.getElementById("runButton").onclick = function () {
+        if (isRun) {
+            clearInterval(runInterval);
+            reset();
+        } else {
+            reset();
+            runInterval = setInterval(run, 5);
+        }
+        isRun = !isRun;
     };
 
-    document.getElementById("neck").onchange = function () {
-        oscillationAngleNeck = parseInt(this.value);
+    document.getElementById("walkButton").onclick = function () {
+        if (isWalk) {
+            clearInterval(walkInterval);
+            reset();
+        } else {
+            reset();
+            walkInterval = setInterval(walk, 15);
+        }
+        isWalk = !isWalk;
     };
-
-    document.getElementById("rightFrontUpper").onchange = function () {
-        oscillationAngleRightFrontUpper = parseInt(this.value);
-    };
-
-    document.getElementById("rightFrontLower").onchange = function () {
-        oscillationAngleRightFrontLower = parseInt(this.value);
-    };
-
-    document.getElementById("leftBackUpper").onchange = function () {
-        oscillationAngleLeftBackUpper = parseInt(this.value);
-    };
-
-    document.getElementById("leftBackLower").onchange = function () {
-        oscillationAngleLeftBackLower = parseInt(this.value);
-    };
-
-    document.getElementById("rightBackUpper").onchange = function () {
-        oscillationAngleRightBackUpper = parseInt(this.value);
-    };
-
-    document.getElementById("rightBackLower").onchange = function () {
-        oscillationAngleRightBackLower = parseInt(this.value);
-    };
-
-    document.getElementById("tail").onchange = function () {
-        oscillationAngleTail = parseInt(this.value);
-    };
-
 
     render();
 }
 
-var horseSpeed = 0.2; 
+var isRun = false;
+var isWalk = false;
+var runInterval;
+var walkInterval;
 
+function run() {
+    angleLeftFrontLower += speedLeftFrontLower;
+    if (angleLeftFrontLower >= 1 || angleLeftFrontLower <= -60) {
+        speedLeftFrontLower *= -1;
+    }
+
+    angleLeftFrontUpper += speedLeftFrontUpper;
+    if (angleLeftFrontUpper >= 80 || angleLeftFrontUpper <= -60) {
+        speedLeftFrontUpper *= -1;
+    }
+
+    angleNeck += speedNeck;
+    if (angleNeck >= 10 || angleNeck <= -30) {
+        speedNeck *= -1;
+    }
+
+    angleRightFrontUpper += speedRightFrontUpper;
+    if (angleRightFrontUpper >= 100 || angleRightFrontUpper <= -40) {
+        speedRightFrontUpper *= -1;
+    }
+
+    angleRightFrontLower += speedRightFrontLower;
+    if (angleRightFrontLower >= 1 || angleRightFrontLower <= -60) {
+        speedRightFrontLower *= -1;
+    }
+
+    angleRightBackUpper += speedRightBackUpper;
+    if (angleRightBackUpper >= 40 || angleRightBackUpper <= -100) {
+        speedRightBackUpper *= -1;
+    }
+
+    angleRightBackLower += speedRightBackLower;
+    if (angleRightBackLower >= 60 || angleRightBackLower <= -1) {
+        speedRightBackLower *= -1;
+    }
+
+    angleLeftBackUpper += speedLeftBackUpper;
+    if (angleLeftBackUpper >= 60 || angleLeftBackUpper <= -80) {
+        speedLeftBackUpper *= -1;
+    }
+
+    angleLeftBackLower += speedLeftBackLower;
+    if (angleLeftBackLower >= 60 || angleLeftBackLower <= -1) {
+        speedLeftBackLower *= -1;
+    }
+
+    angleTail += speedTail;
+    if (angleTail >= 10 || angleTail <= -1) {
+        speedTail *= -1;
+    }
+}
+
+
+
+function walk() {
+    
+    angleLeftFrontLower += speedLeftFrontLower;
+    if (angleLeftFrontLower >= 1 || angleLeftFrontLower <= -20) {
+        speedLeftFrontLower *= -1;
+    }
+
+    angleLeftFrontUpper += speedLeftFrontUpper;
+    if (angleLeftFrontUpper >= 70 || angleLeftFrontUpper <= 10) {
+        speedLeftFrontUpper *= -1;
+    }
+
+    angleNeck += speedNeck;
+    if (angleNeck >= 10 || angleNeck <= -10) {
+        speedNeck *= -1;
+    }
+
+    angleRightFrontUpper += speedRightFrontUpper;
+    if (angleRightFrontUpper >= 30 || angleRightFrontUpper <= -30) {
+        speedRightFrontUpper *= -1;
+    }
+
+    angleRightFrontLower += speedRightFrontLower;
+    if (angleRightFrontLower >= 1 || angleRightFrontLower <= -20) {
+        speedRightFrontLower *= -1;
+    }
+
+    angleRightBackUpper += speedRightBackUpper;
+    if (angleRightBackUpper >= 10 || angleRightBackUpper <= -50) {
+        speedRightBackUpper *= -1;
+    }
+
+    angleRightBackLower += speedRightBackLower;
+    if (angleRightBackLower >= 20 || angleRightBackLower <= -1) {
+        speedRightBackLower *= -1;
+    }
+
+    angleLeftBackUpper += speedLeftBackUpper;
+    if (angleLeftBackUpper >= 70 || angleLeftBackUpper <= 10) {
+        speedLeftBackUpper *= -1;
+    }
+
+    angleLeftBackLower += speedLeftBackLower;
+    if (angleLeftBackLower >= 20 || angleLeftBackLower <= -1) {
+        speedLeftBackLower *= -1;
+    }
+
+    angleTail += speedTail;
+    if (angleTail >= 10 || angleTail <= -1) {
+        speedTail *= -1;
+    }
+}
+
+function updateAngle() {
+    angleLeftFrontUpper = parseInt(document.getElementById("leftFrontUpper").value);
+    angleLeftFrontLower = parseInt(document.getElementById("leftFrontLower").value);
+    angleNeck = parseInt(document.getElementById("neck").value);
+    angleRightFrontUpper = parseInt(document.getElementById("rightFrontUpper").value);
+    angleRightFrontLower = parseInt(document.getElementById("rightFrontLower").value);
+    angleLeftBackUpper = parseInt(document.getElementById("leftBackUpper").value);
+    angleLeftBackLower = parseInt(document.getElementById("leftBackLower").value);
+    angleRightBackUpper = parseInt(document.getElementById("rightBackUpper").value);
+    angleRightBackLower = parseInt(document.getElementById("rightBackLower").value);
+    angleTail = parseInt(document.getElementById("tail").value);
+}
+
+function reset() {
+    angleLeftFrontLower = 0; 
+    speedLeftFrontLower = 0.1; 
+
+    angleLeftFrontUpper = 20;
+    speedLeftFrontUpper = 1.5;
+
+    angleNeck = 1; 
+    speedNeck = 0.2;
+
+    angleRightFrontUpper = 20; 
+    speedRightFrontUpper = 1.5;
+
+    angleRightFrontLower = 0; 
+    speedRightFrontLower = 1;
+
+    angleRightBackUpper = 0;
+    speedRightBackUpper = 1.5;
+
+    angleRightBackLower = 0;
+    speedRightBackLower = 1;
+
+    angleLeftBackUpper = 20;
+    speedLeftBackUpper = 1.5;
+
+    angleLeftBackLower = 0;
+    speedLeftBackLower = 1;
+
+    angleTail = 0;
+    speedTail = 0.2;
+}
 
 var render = function () {
     modelViewMatrix = mat4();
     angle += 1;
 
-    theta[leftFrontLowerLegId] = oscillationAngle;
-    theta[leftFrontUpperLegId] = oscillationAngle2;
-    theta[neckId] = oscillationAngleNeck;
-    theta[rightFrontUpperLegId] = oscillationAngleRightFrontUpper;
-    theta[rightFrontLowerLegId] = oscillationAngleRightFrontLower;
-    theta[rightBackUpperLegId] = oscillationAngleRightBackUpper;
-    theta[rightBackLowerLegId] = oscillationAngleRightBackLower;
-    theta[leftBackUpperLegId] = oscillationAngleLeftBackUpper;
-    theta[leftBackLowerLegId] = oscillationAngleLeftBackLower;
-    theta[tailId] = oscillationAngleTail;
+    theta[leftFrontLowerLegId] = angleLeftFrontLower;
+    theta[leftFrontUpperLegId] = angleLeftFrontUpper;
+    theta[neckId] = angleNeck;
+    theta[rightFrontUpperLegId] = angleRightFrontUpper;
+    theta[rightFrontLowerLegId] = angleRightFrontLower;
+    theta[rightBackUpperLegId] = angleRightBackUpper;
+    theta[rightBackLowerLegId] = angleRightBackLower;
+    theta[leftBackUpperLegId] = angleLeftBackUpper;
+    theta[leftBackLowerLegId] = angleLeftBackLower;
+    theta[tailId] = angleTail;
 
     gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
 
     var eye = vec3(10.0, 0, 10.0);
     var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
 
-    // 말 모델 렌더링
     modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0.0));
     var translationMatrix = translate(horseModelPosition);
     traverseHorse(torsoId, translationMatrix);
