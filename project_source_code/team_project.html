@@ -61,12 +61,12 @@
         body {
             margin: 0;
         }
-        #canvas-container {
+        #canvasContainer {
             position: relative;
-            width: 1024px; /* 캔버스의 폭과 높이에 맞게 설정 */
+            width: 1024px; 
             height: 1024px;
-            overflow: hidden; /* 배경 이미지가 영역 밖으로 벗어나지 않도록 설정 */
-            background-image: url('background.png'); /* 배경 이미지 경로 설정 */
+            overflow: hidden; 
+            background-image: url('startTrack2.jpg'); 
             background-repeat: no-repeat;
             background-size: cover;
         }
@@ -74,25 +74,23 @@
             position: absolute;
             top: 0;
             left: 0;
-            background-color: transparent; /* 캔버스 배경을 투명하게 설정 */
+            background-color: transparent; 
         }
-        /* 배경 이미지 애니메이션을 위한 CSS */
         @keyframes moveBackground {
             from {
-                background-position: 0 0; /* 배경 이미지 시작 위치 */
+                background-position: 0 0; 
             }
             to {
-                background-position: 100% 0; /* 배경 이미지 이동 후 위치 */
+                background-position: 100% 0; 
             }
         }
-        /* 애니메이션이 적용될 클래스 설정 */
-        .move-animation {
-            animation: moveBackground 10s linear infinite; /* 배경 이미지 이동 애니메이션 */
+        .moveImage {
+            animation: moveBackground 10s linear infinite; 
         }
     </style>
 </head>
 <body>
-<div id="canvas-container" class="move-animation">
+<div id="canvasContainer" class="moveImage">
     
     <canvas id="gl-canvas" width="1024" height="1024">
         Oops ... your browser doesn't support the HTML5 canvas element
@@ -100,29 +98,21 @@
 </div>
 <div class="slider-container">
     <label for="cameraX">Camera X:</label>
-    <input type="range" id="cameraX" min="0" max="50" value="20" step="0.1">
+    <input type="range" id="cameraX" min="0" max="100" value="20" step="0.1">
     <span id="cameraXValue">20.0</span>
     <br>
     <label for="cameraY">Camera Y:</label>
-    <input type="range" id="cameraY" min="0" max="50" value="20" step="0.1">
+    <input type="range" id="cameraY" min="0" max="100" value="20" step="0.1">
     <span id="cameraYValue">20.0</span>
     <br>
     <label for="cameraZ">Camera Z:</label>
-    <input type="range" id="cameraZ" min="0" max="50" value="20" step="0.1">
+    <input type="range" id="cameraZ" min="0" max="100" value="20" step="0.1">
     <span id="cameraZValue">20.0</span>
 </div>
 <div class="button-container">
-    <button id="cameraLookButton">Set Camera Look(1000, 0, 0)</button>
+    <button id="cameraLookButton">Change View</button>
 </div>
 
-<script>
-    function changeBackground() {
-        var canvasContainer = document.getElementById("canvas-container");
-        canvasContainer.style.backgroundImage = "url('fuck.jpg')"; 
-    }
-
-    setTimeout(changeBackground, 10000); 
-</script>
 
 </body>
 </html>

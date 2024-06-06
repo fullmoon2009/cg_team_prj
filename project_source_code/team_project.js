@@ -214,18 +214,19 @@ var pointsArray = [];
 var normalsArray = [];
 
 //for horse 1
-var angleLeftFrontLower = 0; // 왕복 각도
+var angleLeftFrontLower = 0; 
+var speedLeftFrontLower = 1; 
+
 var angleLeftFrontUpper = 0;
-var speedLeftFrontLower = 1; // 왕복 속도
 var speedLeftFrontUpper = 7;
 
-var angleNeck = 1; // 왕복 각도
+var angleNeck = 1; 
 var speedNeck = 1;
 
-var angleRightFrontUpper = 20; // 왕복 각도
+var angleRightFrontUpper = 20; 
 var speedRightFrontUpper = 7;
 
-var angleRightFrontLower = 0; // 왕복 각도
+var angleRightFrontLower = 0; 
 var speedRightFrontLower = 1;
 
 var angleRightBackUpper = 0;
@@ -256,18 +257,19 @@ var angleLeftLowerJoint = 0;
 var speedLeftLowerJoint = 6;
 
 //for horse 2
-var angleLeftFrontLower2 = 0; // 왕복 각도
-var angleLeftFrontUpper2 = 0;
-var speedLeftFrontLower2 = 1.5; // 왕복 속도
+var angleLeftFrontLower2 = 0; 
+var speedLeftFrontLower2 = 1.5;
+
+var angleLeftFrontUpper2 = 0; 
 var speedLeftFrontUpper2 = 8;
 
-var angleNeck2 = 1.5; // 왕복 각도
+var angleNeck2 = 1.5; 
 var speedNeck2 = 1.5;
 
-var angleRightFrontUpper2 = 20; // 왕복 각도
+var angleRightFrontUpper2 = 20; 
 var speedRightFrontUpper2 = 8;
 
-var angleRightFrontLower2 = 0; // 왕복 각도
+var angleRightFrontLower2 = 0; 
 var speedRightFrontLower2 = 1.5;
 
 var angleRightBackUpper2 = 0;
@@ -287,8 +289,9 @@ var speedTail2 = 1.5;
 
 //for horse 3
 var angleLeftFrontLower3 = 0;
+var speedLeftFrontLower3 = 2;
+
 var angleLeftFrontUpper3 = 0;
-var speedLeftFrontLower3 = 2; 
 var speedLeftFrontUpper3 = 9;
 
 var angleNeck3 = 1; 
@@ -317,8 +320,9 @@ var speedTail3 = 2;
 
 // for horse 4
 var angleLeftFrontLower4 = 0;
-var angleLeftFrontUpper4 = 0;
 var speedLeftFrontLower4 = 0.5; 
+
+var angleLeftFrontUpper4 = 0;
 var speedLeftFrontUpper4 = 5.5;
 
 var angleNeck4 = 1; 
@@ -352,13 +356,13 @@ var lightDiffuse = vec4(1.0, 1.0, 1.0, 1.0);
 var lightSpecular = vec4(1.0, 1.0, 1.0, 1.0);
 
 // For horses
-var materialAmbient1 = vec4(1.0, 1.0, 1.0, 1.0); // applied the value of rgb about white
-var materialAmbient2 = vec4(0.0, 0.0, 0.0, 1.0); // applied the value of rgb about black
-var materialAmbient3 = vec4(0.29, 0.09, 0.0, 1.0); // applied the value of rgb about brown
-var materialAmbient4 = vec4(0.71, 0.33, 0.64, 1.0); // applied the value of rgb about purple
+var materialAmbient1 = vec4(0.9, 1.0, 0.9, 1.0); 
+var materialAmbient2 = vec4(0.0, 0.0, 0.0, 1.0); 
+var materialAmbient3 = vec4(0.29, 0.09, 0.0, 1.0); 
+var materialAmbient4 = vec4(0.71, 0.33, 0.64, 1.0); 
 
 // For gates
-var materialAmbient5 = vec4(0.5, 0.5, 0.5, 1.0); // applied the value of rgb about gray
+var materialAmbient5 = vec4(0.5, 0.5, 0.5, 1.0); 
 var materialDiffuse = vec4(0.6, 0.6, 0.6, 1.0);
 var materialSpecular = vec4(0.7, 0.7, 0.7, 1.0);
 
@@ -1018,7 +1022,6 @@ function initNodes(Id) {
 }
 
 
-var modelSpeed = 0.01; // 모든 구성 요소의 이동 속도
 
 function updatePosition() {
     for (var i = 0; i < numHorseNodes; i++) {
@@ -1026,10 +1029,10 @@ function updatePosition() {
     }
 }
 
-var horseModelPosition = vec3(0.0, 0.0, 0.0);
-var horseModelPosition2 = vec3(0.0, 0.0, 0.0);
-var horseModelPosition3 = vec3(0.0, 0.0, 0.0);
-var horseModelPosition4 = vec3(0.0, 0.0, 0.0);
+var horsePosition = vec3(0.0, 0.0, 0.0);
+var horsePosition2 = vec3(0.0, 0.0, 0.0);
+var horsePosition3 = vec3(0.0, 0.0, 0.0);
+var horsePosition4 = vec3(0.0, 0.0, 0.0);
 
 
 // traverse 1
@@ -1040,7 +1043,7 @@ function traverseHorse(Id, translationMatrix) {
 
     // For horse 1
     if (Id === horse1torsoId) {
-        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]));
+        modelViewMatrix = mult(modelViewMatrix, translate(horsePosition[0], horsePosition[1], horsePosition[2]));
     }
 
     modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
@@ -1075,7 +1078,7 @@ function traverseHorse2(Id, translationMatrix) {
 
     // For horse 2
     if (Id === horse2torsoId) {
-        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition2[0], horseModelPosition2[1], horseModelPosition2[2]));
+        modelViewMatrix = mult(modelViewMatrix, translate(horsePosition2[0], horsePosition2[1], horsePosition2[2]));
     }
 
     modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
@@ -1111,7 +1114,7 @@ function traverseHorse3(Id, translationMatrix) {
 
     // For horse 3
     if (Id === horse3torsoId) {
-        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition3[0], horseModelPosition3[1], horseModelPosition3[2]));
+        modelViewMatrix = mult(modelViewMatrix, translate(horsePosition3[0], horsePosition3[1], horsePosition3[2]));
     }
 
     modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
@@ -1147,7 +1150,7 @@ function traverseHorse4(Id, translationMatrix) {
 
     // For horse 4
     if (Id === horse4torsoId) {
-        modelViewMatrix = mult(modelViewMatrix, translate(horseModelPosition4[0], horseModelPosition4[1], horseModelPosition4[2]));
+        modelViewMatrix = mult(modelViewMatrix, translate(horsePosition4[0], horsePosition4[1], horsePosition4[2]));
     }
 
     modelViewMatrix = mult(modelViewMatrix, figure[Id].transform);
@@ -2063,6 +2066,8 @@ window.onload = function init() {
     gl = WebGLUtils.setupWebGL( canvas );
     if ( !gl ) { alert( "WebGL isn't available" ); }
 
+
+    gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
 
     gl.viewport( 0, 0, canvas.width, canvas.height );
@@ -2086,11 +2091,6 @@ window.onload = function init() {
     modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix")
 
     cube();
-
-    vBuffer = gl.createBuffer();
-
-    gl.bindBuffer( gl.ARRAY_BUFFER, vBuffer );
-    gl.bufferData(gl.ARRAY_BUFFER, flatten(pointsArray), gl.STATIC_DRAW);
 
     var nBuffer = gl.createBuffer();
     gl.bindBuffer( gl.ARRAY_BUFFER, nBuffer );
@@ -2147,12 +2147,12 @@ window.onload = function init() {
 
 }
 
-var cameraOffset = vec3(20.0, 20.0, 20.0);
+var cameraOffset = vec3(30.6, 10.7, 51.2);
 
-var initialRender = true;
+var start = true;
 
 var render = function () {
-    if (initialRender) {
+    if (start) {
         modelViewMatrix = mat4();
 
         gl.clear(gl.COLOR_BUFFER_BIT);
@@ -2170,7 +2170,7 @@ var render = function () {
         traverseGate(gate4leftPillarId);
 
         setTimeout(function () {
-            initialRender = false;
+            start = false;
             requestAnimFrame(render);
         }, 2000);
 
@@ -2186,10 +2186,10 @@ var render = function () {
         return Math.random() * (max - min) + min;
     }
 
-    horseModelPosition[0] += getRandomSpeed(minSpeed, maxSpeed);
-    horseModelPosition2[0] += getRandomSpeed(minSpeed, maxSpeed);
-    horseModelPosition3[0] += getRandomSpeed(minSpeed, maxSpeed);
-    horseModelPosition4[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horsePosition[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horsePosition2[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horsePosition3[0] += getRandomSpeed(minSpeed, maxSpeed);
+    horsePosition4[0] += getRandomSpeed(minSpeed, maxSpeed);
 
     angle += 1;
 
@@ -2500,19 +2500,25 @@ var render = function () {
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
 
-    var eye, at;
-    if(cameraPos == true) {
-        eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
-        at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
-    
-    } else {
 
-        eye = vec3(400, 40, 100);
-        at = vec3(400, 0, 0);
+    var eye, at;
+    if(cameraPoint == 0) {
+        eye = vec3(horsePosition[0] + cameraOffset[0], horsePosition[1] + cameraOffset[1], horsePosition[2] + cameraOffset[2]);
+        at = vec3(horsePosition[0], horsePosition[1], horsePosition[2]);
+    } else if (cameraPoint == 1) {
+        eye = vec3(510, 0, 15);
+        at = vec3(horsePosition3[0], horsePosition3[1], horsePosition3[2]);
+    } else if (cameraPoint == 2) {
+        eye = vec3(horsePosition[0] + 4.9, horsePosition[1] + 30.2,horsePosition[2] + 56.5);
+        at = vec3(horsePosition[0], horsePosition[1], horsePosition[2]);
+    } else if (cameraPoint == 3) {
+        eye = vec3(940, 30, 60);
+        at = vec3(940, 0, 0);
     }
 
+
     modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0.0));
-    var translationMatrix = translate(horseModelPosition);
+    var translationMatrix = translate(horsePosition);
     traverseHorse(horse1torsoId, translationMatrix);
     traverseHorse2(horse2torsoId, translationMatrix);
     traverseHorse3(horse3torsoId, translationMatrix);
@@ -2530,6 +2536,8 @@ var render = function () {
     traverseGate(gate4rightPillarId);
     traverseGate(gate4leftPillarId);
 
+    console.log(horsePosition[0]);
+
     requestAnimFrame(render);
 }
 
@@ -2546,9 +2554,49 @@ function updateCameraOffset() {
 }
 
 function setCameraLook() {
+    cameraPoint += 1
     console.log("function called");
     cameraPos = !cameraPos;
     console.log(cameraPos);
+    var canvasContainer = document.getElementById("canvasContainer");
+    if (cameraPoint == 1) {
+        canvasContainer.style.backgroundImage = "url('track22.jpg')"; 
+        canvasContainer.classList.remove("moveImage");
+    } else if (cameraPoint == 2) {
+        canvasContainer.style.backgroundImage = "url('top.jpg')"; 
+        canvasContainer.classList.add("moveImage");
+    } else if (cameraPoint == 3) {
+        canvasContainer.style.backgroundImage = "url('finish.jpg')"; 
+        canvasContainer.classList.remove("moveImage");
+    }
 }
 
 var cameraPos = true;
+
+var cameraPoint = 0;
+
+function setCamera() {
+    cameraPoint += 1;
+    if (cameraPoint > 3) cameraPoint = 0;
+    console.log("cameraPoint: " + cameraPoint);
+    switch(cameraPoint) {
+        case 0:
+            eye = vec3(horsePosition[0] + cameraOffset[0], horsePosition[1] + cameraOffset[1], horsePosition[2] + cameraOffset[2]);
+            at = vec3(horsePosition[0], horsePosition[1], horsePosition[2]);
+            break;
+        case 1:
+            eye = vec3(700, 0, 15);
+            at = vec3(1, 0, 0);
+            break;
+        case 2:
+            eye = vec3(1.1, 62.2, 68.2);
+            at = vec3(horsePosition[0], horsePosition[1], horsePosition[2]);
+            break;
+        case 3:
+            eye = vec3(200, 30, 60);
+            at = vec3(200, 0, 0);
+            break;
+    }
+    console.log("eye: " + eye);
+    console.log("at: " + at);
+}
