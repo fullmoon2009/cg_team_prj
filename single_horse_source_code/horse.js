@@ -696,12 +696,10 @@ window.onload = function init() {
 }
 
 var horseSpeed = 0.2; 
-var cameraOffset = vec3(20.0, 20.0, 20.0); 
+
 
 var render = function () {
     modelViewMatrix = mat4();
-
-    horseModelPosition[0] += horseSpeed;
     angle += 1;
 
     theta[leftFrontLowerLegId] = oscillationAngle;
@@ -717,7 +715,7 @@ var render = function () {
 
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    var eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
+    var eye = vec3(10.0, 0, 10.0);
     var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
 
     // 말 모델 렌더링
