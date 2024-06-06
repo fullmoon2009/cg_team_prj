@@ -578,10 +578,8 @@ window.onload = function init() {
 
     instanceMatrix = mat4();
 
-    modelViewMatrix = lookAt(vec3(0.0, 0.0, 500.0), vec3(0.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0));
-    projectionMatrix = perspective(60, 1, 0.1, 100);
-
-
+    projectionMatrix = ortho(-10.0,10.0,-10.0, 10.0,-10.0,10.0);
+    modelViewMatrix = mat4();
     modelViewMatrix = mult(rotate(0.0, 1, 0, 0), modelViewMatrix);
     modelViewMatrix = mult(rotate(angle, 0, 1, 0), modelViewMatrix);
 
@@ -605,22 +603,11 @@ window.onload = function init() {
     for(i=0; i<numRightGateNodes; i++) initNodes(i+14);
     for(i=0; i<numLeftGateNodes; i++) initNodes(i+20);
 
-    document.getElementById("cameraX").oninput = updateCameraOffset;
-    document.getElementById("cameraY").oninput = updateCameraOffset;
-    document.getElementById("cameraZ").oninput = updateCameraOffset;
-
     render();
 }
 
-var cameraOffset = vec3(20.0, 20.0, 20.0);
-
 var render = function () {
     modelViewMatrix = mat4();
-
-    gl.clear(gl.COLOR_BUFFER_BIT);
-
-    traverseGate(rightPillarId);
-    traverseGate(leftPillarId);
 
     oscillationAngleRightUpperJoint += oscillationSpeedRightUpperJoint;
     if (oscillationAngleRightUpperJoint >= 1) {
@@ -659,29 +646,13 @@ var render = function () {
     theta[leftUpperJointId] = oscillationAngleLeftUpperJoint;
     theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
 
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    angle += 1;
+    modelViewMatrix = mult(rotateY(angle, 0, 1, 0), modelViewMatrix);
+    modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix");
 
-    var eye = vec3(horseModelPosition[0] + cameraOffset[0], horseModelPosition[1] + cameraOffset[1], horseModelPosition[2] + cameraOffset[2]);
-
-    var at = vec3(horseModelPosition[0], horseModelPosition[1], horseModelPosition[2]);
-
-    modelViewMatrix = lookAt(eye, at, vec3(0.0, 1.0, 0.0));
-
-    // 게이트 모델 렌더링
     traverseGate(rightPillarId);
     traverseGate(leftPillarId);
 
+
     requestAnimFrame(render);
-}
-
-function updateCameraOffset() {
-    var cameraX = document.getElementById("cameraX").value;
-    var cameraY = document.getElementById("cameraY").value;
-    var cameraZ = document.getElementById("cameraZ").value;
-
-    cameraOffset = vec3(parseFloat(cameraX), parseFloat(cameraY), parseFloat(cameraZ));
-
-    document.getElementById("cameraXValue").textContent = cameraX;
-    document.getElementById("cameraYValue").textContent = cameraY;
-    document.getElementById("cameraZValue").textContent = cameraZ;
 }
