@@ -659,7 +659,7 @@ var render = function () {
     theta[leftUpperJointId] = oscillationAngleLeftUpperJoint;
     theta[leftLowerJointId] = oscillationAngleLeftLowerJoint;
 
-    angle += 0.1;
+    angle += 0.5;
     modelViewMatrix = mult(rotateY(angle, 0, 1, 0), modelViewMatrix);
     modelViewMatrixLoc = gl.getUniformLocation(program, "modelViewMatrix");
 
